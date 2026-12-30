@@ -105,7 +105,7 @@ export const PortraitHero: React.FC<Props> = ({
       )}
 
       {/* Portrait: outer layer follows scroll and mouse, inner layer plays the entrance */}
-      <div className="absolute inset-x-0 bottom-[21%] z-10 flex h-[56%] justify-center lg:bottom-0 lg:h-[78%]">
+      <div className="absolute inset-x-0 bottom-[37%] z-10 flex h-[48%] justify-center lg:bottom-0 lg:h-[78%]">
         <motion.div
           className="h-full w-[130vw] max-w-[1000px] shrink-0"
           style={{ x: portraitX, y: portraitY }}
@@ -134,13 +134,17 @@ export const PortraitHero: React.FC<Props> = ({
         </motion.div>
       </div>
 
-      {/* Fades the portrait into the next section, and carries the text on small screens */}
+      {/* Fades the portrait into the next section */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[46%] lg:h-[14%]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-[14%] lg:block"
         style={{ background: `linear-gradient(to top, ${page} 48%, transparent)` }}
       />
 
-      <div className="absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-[1500px] flex-col gap-5 px-[24px] pb-[84px] lg:flex-row lg:items-end lg:justify-between lg:px-[48px]">
+      {/* On small screens the text sits on the page color, whatever its height */}
+      <div
+        className="absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-[1500px] flex-col gap-5 px-[24px] pb-[84px] max-lg:max-w-none max-lg:bg-[linear-gradient(to_bottom,transparent,var(--hero-page)_84px)] max-lg:pt-[92px] lg:flex-row lg:items-end lg:justify-between lg:px-[48px]"
+        style={{ '--hero-page': page } as React.CSSProperties}
+      >
         <div className="hero-rise lg:max-w-[30%]" style={{ animationDelay: '0.45s' }}>
           <p
             className="mb-3 text-xs uppercase tracking-[0.2em]"
@@ -187,7 +191,10 @@ export const PortraitHero: React.FC<Props> = ({
             </p>
           )}
           <div className="mt-2 flex items-center justify-between gap-6 lg:flex-col lg:items-start lg:gap-4">
-            <p aria-hidden="true" className={`${signature.className} px-1 text-5xl leading-none`}>
+            <p
+              aria-hidden="true"
+              className={`${signature.className} whitespace-nowrap px-1 text-4xl leading-none lg:text-5xl`}
+            >
               {name}
             </p>
             {socialLinks && socialLinks.length > 0 && (
