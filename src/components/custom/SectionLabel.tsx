@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { motion } from 'framer-motion'
+import { useTheme } from '@/providers/Theme'
 
 interface SectionLabelProps {
   code?: string | null
@@ -9,16 +10,16 @@ interface SectionLabelProps {
 }
 
 export const SectionLabel: React.FC<SectionLabelProps> = ({ code, className }) => {
+  const { theme } = useTheme()
+
   if (!code) return null
 
   return (
     <motion.span
-      className={`inline-block mb-3 text-xs px-3 py-1 rounded ${className || ''}`}
+      className={`mb-[16px] block text-xs uppercase tracking-[0.18em] ${className || ''}`}
       style={{
-        background: 'rgba(124,58,237,0.12)',
-        color: '#a78bfa',
-        border: '1px solid rgba(124,58,237,0.2)',
-        fontFamily: "'JetBrains Mono', monospace",
+        color: theme === 'dark' ? '#f0716f' : '#b3261e',
+        fontFamily: 'var(--font-jetbrains-mono), monospace',
       }}
       initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}

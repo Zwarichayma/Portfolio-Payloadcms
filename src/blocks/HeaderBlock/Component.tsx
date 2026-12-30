@@ -1,12 +1,13 @@
 'use server'
 import { CustomButton } from '@/components/custom/CustomButton'
 import { CustomLink } from '@/components/custom/CustomLink'
-import type { Page } from '@/payload-types'
+import type { Header as HeaderType, Page } from '@/payload-types'
 import { Link } from '@/types/link'
 import Image from 'next/image'
 import React from 'react'
 import { DesktopNav } from '../../Header/DesktopNav'
 import { MobileMenuButton } from '../../Header/MobileMenuButton'
+import { HeaderIntro, HeaderName } from './HeaderIntro'
 import { getGlobalHeader } from './getGlobalHeader'
 import { HeaderWrapper } from './HeaderWrapper'
 
@@ -14,7 +15,24 @@ import { HeaderWrapper } from './HeaderWrapper'
 type LayoutBlock = NonNullable<Page['layout']>[number]
 type HeaderBlockFromPayload = Extract<LayoutBlock, { blockType: 'headerBlock' }>
 
-export type HeaderBlockProps = HeaderBlockFromPayload
+export type HeaderBlockProps = HeaderBlockFromPayload & {
+  location?: string | null
+  name?: string | null
+  /** Anchors of the page sections. */
+  sections?: { href: string; label: string }[]
+  status?: string | null
+}
+
+type Menus = HeaderType['menus']
+
+/** A menu is worth showing when it links somewhere or opens a list. */
+const isUsableMenu = ({ menu }: NonNullable<Menus>[number]) =>
+  Boolean(
+    menu?.title?.trim() &&
+    ((menu.linkType === 'custom' && menu.href) ||
+      (menu.linkType === 'reference' && menu.reference) ||
+      menu.items?.length),
+  )
 
 export const HeaderBlock: React.FC<HeaderBlockProps> = async (props) => {
   const {
@@ -27,6 +45,10 @@ export const HeaderBlock: React.FC<HeaderBlockProps> = async (props) => {
     logoLink,
     customMenus,
     ctaButton,
+    location,
+    name,
+    sections = [],
+    status,
   } = props
   const globalHeader = await getGlobalHeader()
 
@@ -39,7 +61,10 @@ export const HeaderBlock: React.FC<HeaderBlockProps> = async (props) => {
         'url' in logoToUse &&
         Boolean(logoToUse.url)))
   const logoLinkToUse = overrideLogo ? logoLink : globalHeader?.logoLink
-  const menusToUse = overrideMenus ? customMenus : globalHeader?.menus || []
+  const cmsMenus = ((overrideMenus ? customMenus : globalHeader?.menus) || []) as NonNullable<Menus>
+  const menusToUse: NonNullable<Menus> = cmsMenus.some(isUsableMenu)
+    ? cmsMenus
+    : sections.map(({ href, label }) => ({ menu: { href, linkType: 'custom', title: label } }))
   const ctaButtonToUse = overrideCtaButton ? ctaButton : globalHeader?.ctaButton
 
   const hasValidMenus = menusToUse && menusToUse.length > 0
@@ -55,7 +80,7 @@ export const HeaderBlock: React.FC<HeaderBlockProps> = async (props) => {
     <>
       <section>
         <HeaderWrapper>
-          <header className="container lg:[--has-sidebar:1] lg:w-full lg:px-24 md:px-40 py-16 flex items-center justify-between h-full lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          <header className="mx-auto flex h-[64px] w-full max-w-[1500px] items-center justify-between px-[24px] lg:grid lg:h-full lg:grid-cols-[1fr_auto_1fr] lg:items-start lg:gap-[32px] lg:px-[48px] lg:pt-[28px] lg:group-data-[scrolled=true]/header:items-center lg:group-data-[scrolled=true]/header:pt-0">
             {/* Logo */}
             <div className="flex items-center min-w-0">
               {/* Logo - Server Component */}
@@ -106,18 +131,23 @@ export const HeaderBlock: React.FC<HeaderBlockProps> = async (props) => {
                   </CustomLink>
                 </div>
               )}
-
+              {!hasLogo && name && <HeaderName name={name} />}
             </div>
 
-            {/* Navigation Desktop - toujours centré */}
-            {hasValidMenus && (
-              <nav className="hidden lg:flex items-center justify-center gap-8">
-                <DesktopNav menus={menusToUse} />
-              </nav>
-            )}
+            <HeaderIntro location={location} status={status} />
 
             {/* Actions Desktop & Mobile */}
-            <div className="flex items-center gap-4 ml-auto lg:ml-0 lg:justify-end lg:col-start-3">
+            <div className="ml-auto flex items-center gap-[32px] lg:col-start-3 lg:ml-0 lg:items-start lg:justify-end lg:group-data-[scrolled=true]/header:items-center">
+              {/* Stacked over the hero, on one line once the page scrolls */}
+              {hasValidMenus && (
+                <nav
+                  aria-label="Main"
+                  className="hidden lg:grid lg:grid-flow-col lg:grid-rows-[repeat(5,auto)] lg:gap-x-[32px] lg:group-data-[scrolled=true]/header:flex lg:group-data-[scrolled=true]/header:gap-x-[26px]"
+                >
+                  <DesktopNav menus={menusToUse} />
+                </nav>
+              )}
+
               {/* CTA Button Desktop - Server Component */}
               {hasValidCtaButton && (
                 <div className="hidden lg:block">
@@ -138,17 +168,12 @@ export const HeaderBlock: React.FC<HeaderBlockProps> = async (props) => {
               <div className="lg:hidden flex items-center gap-2">
                 {/* Hamburger Button - Client Component uniquement */}
                 {shouldShowMobileMenu && (
-                  <MobileMenuButton
-                    menus={menusToUse}
-                    ctaButton={ctaButtonToUse}
-                  />
+                  <MobileMenuButton menus={menusToUse} ctaButton={ctaButtonToUse} />
                 )}
               </div>
             </div>
           </header>
         </HeaderWrapper>
-
-       
       </section>
     </>
   )

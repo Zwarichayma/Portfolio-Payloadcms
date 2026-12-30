@@ -36,7 +36,7 @@ export const TypewriterText: React.FC<TypewriterTextProps> = ({ text, delay = 50
         animate={{ opacity: [0, 1, 0] }}
         transition={{ duration: 0.8, repeat: Infinity }}
         className="border-r-2 ml-1"
-        style={{ borderColor: '#7c3aed' }}
+        style={{ borderColor: '#c8202b' }}
       />
     </span>
   )

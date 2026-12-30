@@ -15,8 +15,8 @@ export const MobileMenuButton: React.FC<{
 
   // Get theme-aware styles
   const getStyles = () => ({
-    hamburgerColor: theme === 'dark' ? '#F9FAFB' : '#111827', // gray-50 : gray-900
-    menuBg: theme === 'dark' ? '#111827' : '#ffffff', // gray-900 : white
+    hamburgerColor: theme === 'dark' ? '#ffffff' : '#2b0f0d',
+    menuBg: theme === 'dark' ? '#0b0b0f' : '#fff8f5',
   })
 
   const styles = getStyles()

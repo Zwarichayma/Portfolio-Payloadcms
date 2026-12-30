@@ -67,7 +67,8 @@ export const Formation: Block = {
           type: 'select',
           label: 'Couleur d\'accent',
           options: [
-            { label: 'Violet', value: '#7c3aed' },
+            // Stored value of the default accent: the component renders it in the site's red.
+            { label: 'Rouge (thème)', value: '#7c3aed' },
             { label: 'Ambre', value: '#fbbf24' },
             { label: 'Rose', value: '#f9a8d4' },
             { label: 'Vert', value: '#34d399' },

@@ -110,19 +110,19 @@ const PrimaryButton = React.forwardRef<
     const getButtonColors = () => {
       if (theme === 'dark') {
         return {
-          normal: '#7C3AED', // violet-600
-          hover: '#6D28D9',   // violet-700
-          shine: '#C4B5FD',   // violet-300
+          normal: '#c8202b',
+          hover: '#b3261e',  
+          shine: '#f5b5ae',  
           text: '#FFFFFF',
-          shadow: '0px 90px 36px rgba(124, 58, 237, 0.01), 0px 51px 30px rgba(124, 58, 237, 0.05), 0px 23px 23px rgba(124, 58, 237, 0.09), 0px 6px 12px rgba(124, 58, 237, 0.1)'
+          shadow: '0px 90px 36px rgba(200, 32, 43, 0.01), 0px 51px 30px rgba(200, 32, 43, 0.05), 0px 23px 23px rgba(200, 32, 43, 0.09), 0px 6px 12px rgba(200, 32, 43, 0.1)'
         }
       }
       return {
-        normal: '#7C3AED',   // violet-600
-        hover: '#6D28D9',    // violet-700
-        shine: '#C4B5FD',    // violet-300
+        normal: '#c8202b',  
+        hover: '#b3261e',   
+        shine: '#f5b5ae',   
         text: '#FFFFFF',
-        shadow: '0px 90px 36px rgba(124, 58, 237, 0.01), 0px 51px 30px rgba(124, 58, 237, 0.05), 0px 23px 23px rgba(124, 58, 237, 0.09), 0px 6px 12px rgba(124, 58, 237, 0.1)'
+        shadow: '0px 90px 36px rgba(200, 32, 43, 0.01), 0px 51px 30px rgba(200, 32, 43, 0.05), 0px 23px 23px rgba(200, 32, 43, 0.09), 0px 6px 12px rgba(200, 32, 43, 0.1)'
       }
     }
 

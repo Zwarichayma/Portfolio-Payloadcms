@@ -4,7 +4,7 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import { Media } from '@/components/Media'
 import { useTheme } from '@/providers/Theme'
-import { LiquidEtherBackground } from '@/components/custom/LiquidEtherBackground'
+import { TiltCard } from '@/components/custom/TiltCard'
 import type { SkillsBlock } from '@/payload-types'
 
 type Skill = NonNullable<SkillsBlock['skills']>[0]
@@ -24,7 +24,7 @@ const LEVEL_META: Record<Level, { color: string; value: number; label: string }>
   expert: { color: '#60a5fa', value: 100, label: 'Expert' },
 }
 
-const DEFAULT_ACCENT = '#a78bfa'
+const DEFAULT_ACCENT = '#f0716f'
 
 const getLevelMeta = (level?: string | null) =>
   level && level in LEVEL_META ? LEVEL_META[level as Level] : null
@@ -58,7 +58,7 @@ const LevelIndicator: React.FC<{ level: string; isDark: boolean }> = ({ level, i
     >
       <span
         className="inline-flex items-center gap-1.5 text-[11px] font-medium capitalize"
-        style={{ color: isDark ? '#e8e0ff' : '#2a2140' }}
+        style={{ color: isDark ? '#f5efe9' : '#2b0f0d' }}
       >
         <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: meta.color }} />
         {level}
@@ -90,8 +90,8 @@ const SkillIcon: React.FC<{ skill: Skill; isDark: boolean; size: 'sm' | 'lg' }> 
     <div
       className={`flex ${outer} flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl`}
       style={{
-        backgroundColor: isDark ? 'rgba(12,10,20,0.4)' : 'rgba(255,255,255,0.55)',
-        border: '1px solid rgba(139,92,246,0.25)',
+        backgroundColor: isDark ? 'rgba(11,11,15,0.4)' : 'rgba(255,255,255,0.55)',
+        border: '1px solid rgba(229,72,77,0.25)',
       }}
     >
       <Media
@@ -113,116 +113,94 @@ export const SkillCard: React.FC<SkillCardProps> = ({
   const isLandscape = variant === 'landscape'
 
   const categoryLabel = formatCategory(skill.category)
-  const description = 'description' in skill ? (skill as { description?: string }).description : undefined
+  const description =
+    'description' in skill ? (skill as { description?: string }).description : undefined
 
   return (
     <motion.div
-      className={`group relative isolate rounded-3xl outline-none will-change-transform focus-visible:ring-2 focus-visible:ring-offset-2 ${
-        isLandscape ? 'flex w-[340px] sm:w-[360px] min-h-[140px] shrink-0' : 'flex flex-col h-full'
+      className={`rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-[#f0716f] ${
+        isLandscape ? 'w-[340px] sm:w-[360px] min-h-[140px] shrink-0' : 'h-full'
       }`}
-      style={{
-        backgroundColor: isDark ? 'rgba(23,20,42,0.5)' : 'rgba(255,255,255,0.55)',
-        borderWidth: 1,
-        borderStyle: 'solid',
-        borderColor: isDark ? 'rgba(139,92,246,0.18)' : 'rgba(139,92,246,0.22)',
-        backdropFilter: 'blur(14px)',
-        WebkitBackdropFilter: 'blur(14px)',
-        boxShadow: isDark
-          ? '0 1px 2px 0 rgb(0 0 0 / 0.3), inset 0 1px 0 0 rgb(255 255 255 / 0.04)'
-          : '0 1px 2px 0 rgb(0 0 0 / 0.03), inset 0 1px 0 0 rgb(255 255 255 / 0.8)',
-        transition:
-          'transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.5s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.5s ease',
-        // @ts-expect-error -- CSS custom property used for the focus ring color
-        '--tw-ring-color': gradientColor,
-      }}
       tabIndex={0}
       role="group"
       aria-label={typeof skill.name === 'string' ? skill.name : 'Skill'}
-      whileHover={{
-        y: -4,
-        borderColor: `${gradientColor}66`,
-        boxShadow: isDark
-          ? `0 20px 40px -12px rgb(0 0 0 / 0.5), 0 0 0 1px ${gradientColor}40`
-          : `0 20px 40px -12px rgb(0 0 0 / 0.08), 0 0 0 1px ${gradientColor}33`,
-      }}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.5 }}
     >
-      {/* Liquid Ether animation, clipped in its own layer so it never fights with the
-          outer element's border-radius during the hover transform (a known Chrome/WebKit
-          glitch when overflow-hidden + box-shadow + transform sit on the same element) */}
-      <div className="pointer-events-none absolute inset-0 -z-10  rounded-3xl">
-        <LiquidEtherBackground />
-      </div>
-
-      {isLandscape ? (
-        <div className="relative z-10 flex h-full w-full flex-col gap-4 p-6">
-          <div className="flex items-center justify-between gap-3">
-            {categoryLabel ? (
-              <CategoryBadge label={categoryLabel} accent={`${gradientColor}b3`} />
-            ) : (
-              <span />
-            )}
-            {skill.level && <LevelIndicator level={skill.level} isDark={isDark} />}
-          </div>
-
-          <div className="flex items-center gap-4">
-            <SkillIcon skill={skill} isDark={isDark} size="sm" />
-            <div className="min-w-0">
-              <h3
-                className="truncate text-xl font-bold tracking-tight"
-                style={{
-                  color: isDark ? '#f4f0ff' : '#1d1733',
-                  textShadow: isDark ? '0 1px 8px rgba(0,0,0,0.5)' : '0 1px 8px rgba(255,255,255,0.6)',
-                }}
-                title={typeof skill.name === 'string' ? skill.name : undefined}
-              >
-                {skill.name}
-              </h3>
-              {description && (
-                <p
-                  className="mt-1 line-clamp-2 text-xs"
-                  style={{ color: isDark ? 'rgba(232,224,255,0.7)' : 'rgba(42,33,64,0.7)' }}
-                >
-                  {description}
-                </p>
+      <TiltCard contentClassName="flex flex-col" glow={gradientColor}>
+        {isLandscape ? (
+          <div className="relative z-10 flex h-full w-full flex-col gap-4 p-6">
+            <div className="flex items-center justify-between gap-3">
+              {categoryLabel ? (
+                <CategoryBadge label={categoryLabel} accent={`${gradientColor}b3`} />
+              ) : (
+                <span />
               )}
+              {skill.level && <LevelIndicator level={skill.level} isDark={isDark} />}
+            </div>
+
+            <div className="flex items-center gap-4">
+              <SkillIcon skill={skill} isDark={isDark} size="sm" />
+              <div className="min-w-0">
+                <h3
+                  className="truncate text-xl font-bold tracking-tight"
+                  style={{
+                    color: isDark ? '#ffffff' : '#2b0f0d',
+                    textShadow: isDark
+                      ? '0 1px 8px rgba(0,0,0,0.5)'
+                      : '0 1px 8px rgba(255,255,255,0.6)',
+                  }}
+                  title={typeof skill.name === 'string' ? skill.name : undefined}
+                >
+                  {skill.name}
+                </h3>
+                {description && (
+                  <p
+                    className="mt-1 line-clamp-2 text-xs"
+                    style={{ color: isDark ? 'rgba(245,239,233,0.7)' : 'rgba(43,15,13,0.7)' }}
+                  >
+                    {description}
+                  </p>
+                )}
+              </div>
             </div>
           </div>
-        </div>
-      ) : (
-        <div className="relative z-10 flex flex-1 flex-col gap-4 p-5">
-          <div className="flex items-center justify-between gap-2">
-            {categoryLabel ? (
-              <CategoryBadge label={categoryLabel} accent={`${gradientColor}b3`} />
-            ) : (
-              <span />
+        ) : (
+          <div className="relative z-10 flex flex-1 flex-col gap-4 p-5">
+            <div className="flex items-center justify-between gap-2">
+              {categoryLabel ? (
+                <CategoryBadge label={categoryLabel} accent={`${gradientColor}b3`} />
+              ) : (
+                <span />
+              )}
+              {skill.level && <LevelIndicator level={skill.level} isDark={isDark} />}
+            </div>
+
+            {skill.icon && (
+              <div className="flex items-center justify-center">
+                <SkillIcon skill={skill} isDark={isDark} size="lg" />
+              </div>
             )}
-            {skill.level && <LevelIndicator level={skill.level} isDark={isDark} />}
+
+            <h3
+              className={`truncate text-center text-[15px] font-semibold tracking-tight ${
+                skill.icon ? '' : 'flex flex-1 items-center justify-center'
+              }`}
+              style={{
+                color: isDark ? '#ffffff' : '#2b0f0d',
+                textShadow: isDark
+                  ? '0 1px 8px rgba(0,0,0,0.5)'
+                  : '0 1px 8px rgba(255,255,255,0.6)',
+              }}
+              title={typeof skill.name === 'string' ? skill.name : undefined}
+            >
+              {skill.name}
+            </h3>
           </div>
-
-          {skill.icon && (
-            <div className="flex items-center justify-center">
-              <SkillIcon skill={skill} isDark={isDark} size="lg" />
-            </div>
-          )}
-
-          <h3
-            className={`truncate text-center text-[15px] font-semibold tracking-tight ${
-              skill.icon ? '' : 'flex flex-1 items-center justify-center'
-            }`}
-            style={{
-              color: isDark ? '#f4f0ff' : '#1d1733',
-              textShadow: isDark ? '0 1px 8px rgba(0,0,0,0.5)' : '0 1px 8px rgba(255,255,255,0.6)',
-            }}
-            title={typeof skill.name === 'string' ? skill.name : undefined}
-          >
-            {skill.name}
-          </h3>
-        </div>
-      )}
+        )}
+      </TiltCard>
     </motion.div>
   )
 }

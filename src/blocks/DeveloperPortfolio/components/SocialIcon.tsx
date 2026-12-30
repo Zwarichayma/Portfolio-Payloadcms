@@ -54,9 +54,9 @@ export const SocialIcon: React.FC<SocialIconProps> = ({ platform, url }) => {
       rel="noopener noreferrer"
       className="transition-colors duration-300"
       style={{
-        color: isDark ? 'rgba(232,224,255,0.55)' : 'rgba(42,33,64,0.6)',
+        color: isDark ? 'rgba(245,239,233,0.55)' : 'rgba(43,15,13,0.6)',
       }}
-      whileHover={{ scale: 1.2, color: '#a78bfa' }}
+      whileHover={{ scale: 1.2, color: '#f0716f' }}
       whileTap={{ scale: 0.9 }}
     >
       {getIcon(platform)}

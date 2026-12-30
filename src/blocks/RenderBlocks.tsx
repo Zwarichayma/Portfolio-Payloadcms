@@ -36,6 +36,16 @@ const blockComponents = {
   testimonials: TestimonialsBlock,
 }
 
+/** Header links used when the CMS menus have nothing to open. */
+const SECTION_LINKS: Partial<Record<Page['layout'][0]['blockType'], string>> = {
+  contactForm: 'Contact',
+  experience: 'Experience',
+  formation: 'Education',
+  projects: 'Works',
+  skills: 'Skills',
+  testimonials: 'Testimonials',
+}
+
 export const RenderBlocks: React.FC<{
   blocks: Page['layout'][0][]
 }> = (props) => {
@@ -44,6 +54,32 @@ export const RenderBlocks: React.FC<{
   const hasBlocks = blocks && Array.isArray(blocks) && blocks.length > 0
 
   if (hasBlocks) {
+    // The hero shows the page's own projects in its 3D ribbon.
+    const heroProjects = blocks.flatMap((block) =>
+      block.blockType === 'projects'
+        ? (block.projects || []).map(({ images, thumbnail, title }) => ({
+            image: thumbnail || images?.[0]?.image,
+            title,
+          }))
+        : [],
+    )
+
+    // The header introduces the person shown in the hero.
+    const hero = blocks.find((block) => block.blockType === 'developerPortfolio')
+    const headerProps = {
+      location: hero?.location,
+      name: hero?.name,
+      sections: blocks.flatMap(({ anchorId, blockType }) => {
+        const label = SECTION_LINKS[blockType]
+        return label && anchorId ? [{ href: `#${anchorId}`, label }] : []
+      }),
+      status: hero?.statusBadge,
+    }
+    const heroProps = {
+      projects: heroProjects,
+      statusInHeader: blocks.some((block) => block.blockType === 'headerBlock'),
+    }
+
     return (
       <Fragment>
         {blocks.map((block, index) => {
@@ -55,8 +91,13 @@ export const RenderBlocks: React.FC<{
             if (Block) {
               return (
                 <div id={block.anchorId || undefined} key={index}>
-                  {/* @ts-expect-error there may be some mismatch between the expected types here */}
-                  <Block {...block} disableInnerContainer />
+                  <Block
+                    {...block}
+                    {...(blockType === 'developerPortfolio' && heroProps)}
+                    {...(blockType === 'headerBlock' && headerProps)}
+                    // @ts-expect-error there may be some mismatch between the expected types here
+                    disableInnerContainer
+                  />
                 </div>
               )
             }

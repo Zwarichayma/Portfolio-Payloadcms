@@ -12,7 +12,7 @@ export default function NotFound() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 60% 60% at 50% 35%, rgba(124,58,237,0.14) 0%, transparent 70%)',
+            'radial-gradient(ellipse 60% 60% at 50% 35%, rgba(200,32,43,0.14) 0%, transparent 70%)',
         }}
       />
       {/* Grid */}
@@ -20,7 +20,7 @@ export default function NotFound() {
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(139,92,246,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.05) 1px, transparent 1px)',
+            'linear-gradient(rgba(229,72,77,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(229,72,77,0.05) 1px, transparent 1px)',
           backgroundSize: '60px 60px',
         }}
       />
@@ -30,7 +30,7 @@ export default function NotFound() {
           className="mb-4 text-xs"
           style={{
             color: 'var(--portfolio-text-muted)',
-            fontFamily: "'JetBrains Mono', monospace",
+            fontFamily: "var(--font-jetbrains-mono), monospace",
           }}
         >
           {'// error 404'}
@@ -39,7 +39,7 @@ export default function NotFound() {
         <h1
           className="mb-4 text-7xl font-bold leading-none md:text-9xl"
           style={{
-            background: 'linear-gradient(135deg, #a78bfa, #7c3aed)',
+            background: 'linear-gradient(135deg, #f0716f, #c8202b)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             backgroundClip: 'text',
@@ -64,8 +64,8 @@ export default function NotFound() {
             href="/"
             className="inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-medium text-white transition-transform duration-300 hover:-translate-y-0.5"
             style={{
-              background: 'linear-gradient(135deg, #7c3aed, #6d28d9)',
-              boxShadow: '0 8px 24px -8px rgba(124,58,237,0.6)',
+              background: 'linear-gradient(135deg, #c8202b, #b3261e)',
+              boxShadow: '0 8px 24px -8px rgba(200,32,43,0.6)',
             }}
           >
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

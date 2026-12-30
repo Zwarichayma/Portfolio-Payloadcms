@@ -1,17 +1,23 @@
 'use client'
 
 import React, { useState, useRef } from 'react'
-import { motion, useScroll, useTransform, type Variants } from 'framer-motion'
+import Image from 'next/image'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import type { ContactFormBlock as ContactFormBlockType } from '@/payload-types'
 import { Media } from '@/components/Media'
-import { useTheme } from '@/providers/Theme'
+import { usePalette } from '@/components/custom/usePalette'
 import { Particles } from '@/components/custom/Particles'
-import { Starfield } from '@/components/custom/Starfield'
-import { SectionLabel } from '@/components/custom/SectionLabel'
+import { SectionBackdrop } from '@/components/custom/SectionBackdrop'
+import { Reveal3D } from '@/components/custom/Reveal3D'
+import { SectionHeading } from '@/components/custom/SectionHeading'
 
 type Props = {
   disableInnerContainer?: boolean
 } & ContactFormBlockType
+
+const DEFAULT_PORTRAIT = '/portrait-face.webp'
+const PORTRAIT_SIZES = '(max-width: 1023px) 95vw, 720px'
 
 const easeFluid = [0.16, 1, 0.3, 1] as const
 
@@ -25,12 +31,12 @@ const ContactFormBlockComponent: React.FC<Props> = ({
   email,
   phone,
   socialLinks,
+  portrait,
   showParticles,
   backgroundImage,
   disableInnerContainer: _disableInnerContainer,
 }) => {
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
+  const { accent, ink, isDark, line, page, soft } = usePalette()
   const sectionRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] })
   const sectionY = useTransform(scrollYProgress, [0, 1], ['6%', '-6%'])
@@ -59,235 +65,223 @@ const ContactFormBlockComponent: React.FC<Props> = ({
     }
   }
 
-  const headerVariants: Variants = {
-    hidden: { y: 30, opacity: 0 },
-    visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: easeFluid } },
-  }
-
-  const inputClass = `w-full rounded-xl border px-4 py-3 text-sm outline-none transition-all duration-200 focus:ring-2 ${
+  const inputClass = `w-full border-0 border-b bg-transparent px-0 py-[12px] text-[18px] outline-none transition-colors duration-200 ${
     isDark
-      ? 'bg-[rgb(23,20,42)] border-[rgba(139,92,246,0.2)] text-[#e8e0ff] placeholder-[rgba(232,224,255,0.4)] focus:border-[#7c3aed] focus:ring-[#7c3aed]/20'
-      : 'bg-white border-[rgba(139,92,246,0.3)] text-[#2a2140] placeholder-[#8a7bb0] focus:border-[#7c3aed] focus:ring-[#7c3aed]/20'
+      ? 'border-white/20 text-white placeholder-white/35 focus:border-[#f0716f]'
+      : 'border-[#2b0f0d]/25 text-[#2b0f0d] placeholder-[#7a5850]/60 focus:border-[#b3261e]'
   }`
 
-  const hasContactInfo = email || phone || (socialLinks && socialLinks.length > 0)
+  const contactLinks = [
+    ...(email ? [{ href: `mailto:${email}`, label: email }] : []),
+    ...(phone ? [{ href: `tel:${phone}`, label: phone }] : []),
+    ...(socialLinks || []).map(({ label, url }) => ({ external: true, href: url || '#', label })),
+  ]
 
   return (
     <div
       ref={sectionRef}
-      className="relative py-16 md:py-24 overflow-hidden will-change-transform"
-      style={{ backgroundColor: isDark ? '#0c0a14' : '#fbfaff' }}
+      className="relative py-[80px] md:py-[136px] overflow-hidden will-change-transform"
+      style={{ backgroundColor: page }}
     >
-      <Starfield />
+      <SectionBackdrop />
 
       {showParticles && <Particles count={15} />}
 
       {backgroundImage && (
-        <motion.div className="absolute inset-0 opacity-[0.04] dark:opacity-[0.03]" style={{ y: sectionY }}>
+        <motion.div
+          className="absolute inset-0 opacity-[0.04] dark:opacity-[0.03]"
+          style={{ y: sectionY }}
+        >
           <Media resource={backgroundImage} className="w-full h-full object-cover" fill />
         </motion.div>
       )}
 
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-6">
-        <motion.div
-          className="text-center mb-10"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
-          variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
-        >
-          <SectionLabel code={codeLabel} />
-          <motion.h2
-            className="text-3xl md:text-4xl font-bold mb-3 pt-20"
-            style={{
-              background: 'linear-gradient(135deg, #a78bfa, #7c3aed)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}
-            variants={headerVariants}
-          >
-            {title}
-          </motion.h2>
-          {subtitle && (
-            <motion.p className="text-base font-medium" style={{ color: isDark ? '#c4b5fd' : '#4b3f73' }} variants={headerVariants}>
-              {subtitle}
-            </motion.p>
-          )}
-          {description && (
-            <motion.p className="text-sm max-w-2xl mx-auto mt-3" style={{ color: isDark ? 'rgba(232,224,255,0.5)' : '#8a7bb0' }} variants={headerVariants}>
-              {description}
-            </motion.p>
-          )}
-        </motion.div>
+      <div className="relative z-10 w-full mx-auto max-w-[1500px] px-[24px] lg:px-[48px]">
+        <SectionHeading
+          code={codeLabel}
+          title={title}
+          subtitle={subtitle}
+          description={description}
+        />
 
-        <motion.div
-          className="max-w-3xl mx-auto"
-          initial={{ y: 30, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: easeFluid, delay: 0.2 }}
-        >
-          <div
-            className="rounded-2xl p-8"
-            style={{
-              border: '1px solid rgba(139,92,246,0.15)',
-              background: 'rgba(255,255,255,0.03)',
-              backdropFilter: 'blur(20px)',
-            }}
-          >
-            {hasContactInfo && (
-              <div className="grid sm:grid-cols-2 gap-4 mb-6">
-                {email && (
-                  <a
-                    href={`mailto:${email}`}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5"
-                    style={{ background: '#7c3aed' }}
-                  >
-                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                    {email}
-                  </a>
-                )}
-                {phone && (
-                  <a
-                    href={`tel:${phone}`}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-medium transition-all duration-200 hover:-translate-y-0.5"
-                    style={{
-                      border: '1px solid rgba(139,92,246,0.4)',
-                      color: '#c4b5fd',
-                    }}
-                  >
-                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 5a2 2 0 012-2h.372c.516 0 .966.351 1.091.852l1.106 4.423a1.125 1.125 0 01-.677 1.291l-1.369.548a14.007 14.007 0 006.185 6.185l.548-1.369a1.125 1.125 0 011.291-.677l4.423 1.106c.501.125.852.575.852 1.091V19a2 2 0 01-2 2h-1A17 17 0 013 5z" />
-                    </svg>
-                    {phone}
-                  </a>
-                )}
-              </div>
-            )}
+        <div className="grid items-stretch gap-[48px] lg:grid-cols-2 lg:gap-[96px]">
+          <Reveal3D>
+            <div
+              className="relative aspect-square h-full max-h-[720px] w-full overflow-hidden lg:aspect-auto lg:min-h-[600px]"
+              style={{
+                background: isDark
+                  ? 'radial-gradient(ellipse 75% 65% at 50% 60%, #7d1a20 0%, #2a0f12 62%, #160a0c 100%)'
+                  : 'radial-gradient(ellipse 75% 65% at 50% 60%, #ffe9e0 0%, #f7cbbd 60%, #f0b3a1 100%)',
+              }}
+            >
+              {portrait && typeof portrait === 'object' ? (
+                <Media
+                  resource={portrait}
+                  htmlElement={null}
+                  fill
+                  imgClassName="object-cover object-bottom"
+                  size={PORTRAIT_SIZES}
+                />
+              ) : (
+                <Image
+                  src={DEFAULT_PORTRAIT}
+                  alt=""
+                  className="object-cover object-bottom"
+                  fill
+                  sizes={PORTRAIT_SIZES}
+                />
+              )}
+            </div>
+          </Reveal3D>
 
-            {socialLinks && socialLinks.length > 0 && (
-              <>
-                <div className="h-px mb-6" style={{ background: 'rgba(139,92,246,0.12)' }} />
-                <div className="flex justify-center gap-4 flex-wrap mb-6">
-                  {socialLinks.map((link, index) => (
+          <Reveal3D className="flex min-w-0 flex-col justify-center">
+            {contactLinks.length > 0 && (
+              <ul className="mb-[40px]" style={{ borderBottom: `1px solid ${line}` }}>
+                {contactLinks.map((link, index) => (
+                  <li key={index} style={{ borderTop: `1px solid ${line}` }}>
                     <a
-                      key={index}
-                      href={link.url || '#'}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 hover:-translate-y-0.5"
-                      style={{
-                        border: '1px solid rgba(139,92,246,0.4)',
-                        color: '#c4b5fd',
-                      }}
+                      href={link.href}
+                      {...('external' in link && { rel: 'noreferrer', target: '_blank' })}
+                      className="font-display flex items-center justify-between gap-[16px] py-[16px] text-[22px] tracking-[-0.02em] transition-opacity duration-200 hover:opacity-70 md:text-[28px]"
+                      style={{ color: ink }}
                     >
-                      <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
-                      </svg>
-                      {link.label}
+                      <span className="min-w-0 break-words">{link.label}</span>
+                      <ArrowUpRight className="shrink-0" size={20} style={{ color: accent }} />
                     </a>
-                  ))}
-                </div>
-                <div className="h-px mb-6" style={{ background: 'rgba(139,92,246,0.12)' }} />
-              </>
+                  </li>
+                ))}
+              </ul>
             )}
 
             {status === 'success' ? (
               <motion.div
                 className="text-center p-8 rounded-2xl border"
                 style={{
-                  backgroundColor: isDark ? 'rgba(23,20,42,0.7)' : '#ffffff',
-                  borderColor: isDark ? 'rgba(139,92,246,0.2)' : 'rgba(139,92,246,0.3)',
+                  backgroundColor: isDark ? 'rgba(22,22,28,0.7)' : '#ffffff',
+                  borderColor: isDark ? 'rgba(229,72,77,0.2)' : 'rgba(229,72,77,0.3)',
                 }}
                 initial={{ scale: 0.95, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.4, ease: easeFluid }}
               >
-                <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4" style={{ background: 'rgba(52,211,153,0.2)' }}>
-                  <svg className="w-6 h-6" style={{ color: '#34d399' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                <div
+                  className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4"
+                  style={{ background: 'rgba(52,211,153,0.2)' }}
+                >
+                  <svg
+                    className="w-6 h-6"
+                    style={{ color: '#34d399' }}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                 </div>
-                <p className="text-sm font-medium" style={{ color: isDark ? '#e8e0ff' : '#2a2140' }}>
+                <p
+                  className="text-sm font-medium"
+                  style={{ color: isDark ? '#f5efe9' : '#2b0f0d' }}
+                >
                   {successMessage}
                 </p>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
+              <form onSubmit={handleSubmit} className="space-y-[28px]">
+                <label className="block text-sm" style={{ color: soft }}>
+                  Your Name
                   <input
                     type="text"
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    placeholder="Your Name"
                     required
                     className={inputClass}
                   />
-                </div>
-                <div>
+                </label>
+                <label className="block text-sm" style={{ color: soft }}>
+                  Your Email
                   <input
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    placeholder="Your Email"
                     required
                     className={inputClass}
                   />
-                </div>
-                <div>
+                </label>
+                <label className="block text-sm" style={{ color: soft }}>
+                  Subject
                   <input
                     type="text"
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
-                    placeholder="Subject"
                     required
                     className={inputClass}
                   />
-                </div>
-                <div>
+                </label>
+                <label className="block text-sm" style={{ color: soft }}>
+                  Your Message
                   <textarea
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Your Message"
                     required
                     rows={5}
                     className={`${inputClass} resize-none`}
                   />
-                </div>
-                <motion.button
+                </label>
+                <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="w-full rounded-xl py-3 text-sm font-semibold text-white transition-all duration-200 disabled:opacity-50"
+                  className="font-display group inline-flex items-center gap-[16px] rounded-full pr-[26px] text-[19px] transition-transform duration-300 hover:-translate-y-[2px] disabled:opacity-50"
                   style={{
-                    background: 'linear-gradient(135deg, #6d28d9, #a855f7)',
+                    background: isDark ? '#ffffff' : '#b3261e',
+                    color: isDark ? '#111111' : '#ffffff',
                   }}
-                  whileHover={{ scale: 1.01 }}
-                  whileTap={{ scale: 0.99 }}
                 >
+                  <span
+                    className="flex h-[52px] w-[52px] items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-[4px]"
+                    style={{
+                      background: isDark ? '#c8202b' : '#2b0f0d',
+                      color: '#ffffff',
+                    }}
+                  >
+                    <ArrowRight size={18} />
+                  </span>
                   {status === 'sending' ? (
                     <span className="inline-flex items-center gap-2">
                       <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        />
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                        />
                       </svg>
                       Sending...
                     </span>
                   ) : (
                     buttonText || 'Send Message'
                   )}
-                </motion.button>
+                </button>
 
                 {status === 'error' && (
                   <motion.p
-                    className="text-sm text-red-500 text-center"
+                    className="text-sm text-red-500"
+                    role="alert"
                     initial={{ opacity: 0, y: 5 }}
                     animate={{ opacity: 1, y: 0 }}
                   >
@@ -296,8 +290,8 @@ const ContactFormBlockComponent: React.FC<Props> = ({
                 )}
               </form>
             )}
-          </div>
-        </motion.div>
+          </Reveal3D>
+        </div>
       </div>
     </div>
   )

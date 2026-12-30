@@ -1,7 +1,7 @@
 .developer-portfolio {
-  --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-  --gradient-secondary: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
-  --gradient-tertiary: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 100%);
+  --gradient-primary: linear-gradient(135deg, #c8202b 0%, #b3261e 100%);
+  --gradient-secondary: linear-gradient(135deg, #f0716f 0%, #c8202b 100%);
+  --gradient-tertiary: linear-gradient(135deg, #f5b5ae 0%, #f0716f 100%);
   
   position: relative;
   overflow: hidden;
@@ -14,9 +14,9 @@
     right: 0;
     bottom: 0;
     background: 
-      radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(167, 139, 250, 0.15) 0%, transparent 50%),
-      radial-gradient(circle at 40% 40%, rgba(109, 40, 217, 0.15) 0%, transparent 50%);
+      radial-gradient(circle at 20% 20%, rgba(200, 32, 43, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(240, 113, 111, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(179, 38, 30, 0.15) 0%, transparent 50%);
     pointer-events: none;
   }
 }
@@ -60,7 +60,7 @@
     position: absolute;
     inset: -4px;
     border-radius: 50%;
-    background: conic-gradient(from 0deg, transparent, #7c3aed, transparent);
+    background: conic-gradient(from 0deg, transparent, #c8202b, transparent);
     animation: rotate 3s linear infinite;
     z-index: -1;
   }

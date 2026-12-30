@@ -130,23 +130,23 @@
   --foreground: #171717;
 
   --portfolio-card: #ffffff;
-  --portfolio-card-hover: #faf7ff;
-  --portfolio-card-border: #e9e2ff;
-  --portfolio-card-bg: linear-gradient(135deg, #ffffff, #faf7ff, #f3ecff);
+  --portfolio-card-hover: #fff4ef;
+  --portfolio-card-border: #f3d5cc;
+  --portfolio-card-bg: linear-gradient(135deg, #ffffff, #fff4ef, #ffe9e1);
   --portfolio-section-bg: #ffffff;
-  --portfolio-text-primary: #2a2140;
-  --portfolio-text-secondary: #4b3f73;
-  --portfolio-text-muted: #8a7bb0;
-  --portfolio-badge-bg: #f0eaff;
-  --portfolio-badge-text: #6d28d9;
-  --portfolio-gradient-from: #7c3aed;
-  --portfolio-gradient-to: #a855f7;
-  --portfolio-shadow: 0 8px 32px rgba(139, 92, 246, 0.12);
-  --portfolio-overlay: rgba(124, 58, 237, 0.05);
-  --primary: #7c3aed;
-  --primary-hover: #6d28d9;
-  --primary-blue: #a78bfa;
-  --primary-light: #c4b5fd;
+  --portfolio-text-primary: #2b0f0d;
+  --portfolio-text-secondary: #5c3a34;
+  --portfolio-text-muted: #7a5850;
+  --portfolio-badge-bg: #ffe6de;
+  --portfolio-badge-text: #b3261e;
+  --portfolio-gradient-from: #c8202b;
+  --portfolio-gradient-to: #e5484d;
+  --portfolio-shadow: 0 8px 32px rgba(229, 72, 77, 0.12);
+  --portfolio-overlay: rgba(200, 32, 43, 0.05);
+  --primary: #c8202b;
+  --primary-hover: #b3261e;
+  --primary-blue: #f0716f;
+  --primary-light: #f5b5ae;
   --secondary: #191d1e;
   --secondary-dark: #2a3032;
   --emerald: #10d18333;
@@ -163,11 +163,11 @@
   --blue-hover: #0056b3;
   --yellow-green: #aafe00;
   --amber: #f9c80e;
-  --lilac-violet: #939afe;
+  --lilac-violet: #f0716f;
   --black: #000000;
   --white: #ffffff;
   /* RGB values for opacity backgrounds */
-  --primary-rgb: 124, 58, 237;
+  --primary-rgb: 200, 32, 43;
   --secondary-rgb: 25, 29, 30;
   --secondary-dark-rgb: 42, 48, 50;
   --blue-rgb: 0, 122, 255;
@@ -177,7 +177,7 @@
   --emerald-rgb: 16, 208, 131;
   --yellow-green-rgb: 170, 254, 0;
   --amber-rgb: 249, 200, 14;
-  --lilac-violet-rgb: 147, 154, 254;
+  --lilac-violet-rgb: 240, 113, 111;
   /* Padding & Margins */
   --space-16: 16px;
   --space-20: 20px;
@@ -210,20 +210,20 @@
   --background: oklch(14.5% 0 0deg);
   --foreground: oklch(98.5% 0 0deg);
 
-  --portfolio-card: #17142a;
-  --portfolio-card-hover: #1e1836;
-  --portfolio-card-border: rgba(139, 92, 246, 0.18);
-  --portfolio-card-bg: linear-gradient(135deg, #17142a, #0c0a14, #1a1530);
-  --portfolio-section-bg: #0c0a14;
-  --portfolio-text-primary: #e8e0ff;
-  --portfolio-text-secondary: #c4b5fd;
-  --portfolio-text-muted: rgba(232, 224, 255, 0.5);
-  --portfolio-badge-bg: rgba(124, 58, 237, 0.12);
-  --portfolio-badge-text: #a78bfa;
-  --portfolio-gradient-from: #7c3aed;
-  --portfolio-gradient-to: #a855f7;
-  --portfolio-shadow: 0 8px 32px rgba(139, 92, 246, 0.12);
-  --portfolio-overlay: rgba(124, 58, 237, 0.08);
+  --portfolio-card: #16161c;
+  --portfolio-card-hover: #1f1e25;
+  --portfolio-card-border: rgba(229, 72, 77, 0.18);
+  --portfolio-card-bg: linear-gradient(135deg, #16161c, #0b0b0f, #1c1b21);
+  --portfolio-section-bg: #0b0b0f;
+  --portfolio-text-primary: #f5efe9;
+  --portfolio-text-secondary: #f5b5ae;
+  --portfolio-text-muted: rgba(245, 239, 233, 0.5);
+  --portfolio-badge-bg: rgba(200, 32, 43, 0.12);
+  --portfolio-badge-text: #f0716f;
+  --portfolio-gradient-from: #c8202b;
+  --portfolio-gradient-to: #e5484d;
+  --portfolio-shadow: 0 8px 32px rgba(229, 72, 77, 0.12);
+  --portfolio-overlay: rgba(200, 32, 43, 0.08);
   --card: oklch(17% 0 0deg);
   --card-foreground: oklch(98.5% 0 0deg);
   --popover: oklch(14.5% 0 0deg);
@@ -388,7 +388,7 @@ html {
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: 'Karla', sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
 }
 
 /* Définition des polices personnalisées */
@@ -594,7 +594,7 @@ body {
     background-color: rgba(var(--amber-rgb, 249, 200, 14), 0.1) !important;
   }
   .bg-lilac-violet-10 {
-    background-color: rgba(var(--lilac-violet-rgb, 147, 154, 254), 0.1) !important;
+    background-color: rgba(var(--lilac-violet-rgb, 240, 113, 111), 0.1) !important;
   }
   .border-primary {
     border-color: var(--primary) !important;
@@ -3017,5 +3017,73 @@ body {
   .skill-item {
     font-size: 0.75rem;
     padding: 0.5rem 0.75rem;
+  }
+}
+
+/* Curved project ribbon (src/blocks/DeveloperPortfolio/components/ProjectRibbon.tsx).
+   The viewer stands at the centre of the cylinder, so perspective and radius are equal. */
+.project-ribbon {
+  --ribbon-radius: max(50vw, 440px);
+  position: absolute;
+  inset: 0;
+  perspective: var(--ribbon-radius);
+}
+
+.project-ribbon__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+  animation: project-ribbon-turn 90s linear infinite;
+}
+
+.project-ribbon__panel {
+  position: absolute;
+  width: calc(var(--ribbon-radius) * 0.3);
+  height: calc(var(--ribbon-radius) * 0.17);
+  margin-top: calc(var(--ribbon-radius) * -0.085);
+  margin-left: calc(var(--ribbon-radius) * -0.15);
+  overflow: hidden;
+  border-radius: calc(var(--ribbon-radius) * 0.012);
+  backface-visibility: hidden;
+  transform: rotateY(var(--angle)) translateZ(calc(var(--ribbon-radius) * -1));
+}
+
+@keyframes project-ribbon-turn {
+  from {
+    transform: translateZ(var(--ribbon-radius)) rotateY(0deg);
+  }
+  to {
+    transform: translateZ(var(--ribbon-radius)) rotateY(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-ribbon__ring {
+    animation: none;
+    transform: translateZ(var(--ribbon-radius)) rotateY(9deg);
+  }
+}
+
+/* Display serif shared by the hero and the section titles. */
+.font-display {
+  font-family: var(--font-newsreader), serif;
+}
+
+/* Hero entrance: plain CSS so the content shows before JavaScript has loaded. */
+.hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation: none;
   }
 }

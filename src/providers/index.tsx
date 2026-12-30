@@ -1,3 +1,6 @@
+'use client'
+
+import { MotionConfig } from 'framer-motion'
 import React from 'react'
 
 import type { Theme } from './Theme/ThemeSelector/types'
@@ -11,7 +14,10 @@ export const Providers: React.FC<{
 }> = ({ children, initialTheme }) => {
   return (
     <ThemeProvider initialTheme={initialTheme}>
-      <HeaderThemeProvider>{children}</HeaderThemeProvider>
+      {/* Movement animations are skipped for visitors who ask their system for reduced motion */}
+      <MotionConfig reducedMotion="user">
+        <HeaderThemeProvider>{children}</HeaderThemeProvider>
+      </MotionConfig>
     </ThemeProvider>
   )
 }

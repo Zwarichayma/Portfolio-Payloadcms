@@ -6,9 +6,9 @@ import type { TestimonialsBlock as TestimonialsBlockType } from '@/payload-types
 import { Media } from '@/components/Media'
 import { useTheme } from '@/providers/Theme'
 import { Particles } from '@/components/custom/Particles'
-import { Starfield } from '@/components/custom/Starfield'
-import { LiquidEtherBackground } from '@/components/custom/LiquidEtherBackground'
-import { SectionLabel } from '@/components/custom/SectionLabel'
+import { SectionBackdrop } from '@/components/custom/SectionBackdrop'
+import { SectionHeading } from '@/components/custom/SectionHeading'
+import { reveal3DVariants } from '@/components/custom/Reveal3D'
 
 type Props = {
   disableInnerContainer?: boolean
@@ -78,21 +78,6 @@ const TestimonialsBlockComponent: React.FC<Props> = ({
       </svg>
     ))
 
-  const headerVariants: Variants = {
-    hidden: { y: 30, opacity: 0 },
-    visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: easeFluid } },
-  }
-
-  const cardVariants: Variants = {
-    hidden: { y: 40, opacity: 0, scale: 0.97 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.6, ease: easeFluid },
-    },
-  }
-
   const getCardVariants = (): Variants => {
     switch (animationStyle) {
       case 'slideUp':
@@ -106,62 +91,40 @@ const TestimonialsBlockComponent: React.FC<Props> = ({
           visible: { opacity: 1, scale: 1, transition: { duration: 0.6, ease: easeFluid } },
         }
       default:
-        return cardVariants
+        return reveal3DVariants
     }
   }
 
   return (
     <div
       ref={sectionRef}
-      className="relative py-16 md:py-24 overflow-hidden will-change-transform"
-      style={{ backgroundColor: isDark ? '#0c0a14' : '#fbfaff' }}
+      className="relative py-[80px] md:py-[136px] overflow-hidden will-change-transform"
+      style={{ backgroundColor: isDark ? '#0b0b0f' : '#fff8f5' }}
     >
-      <Starfield />
+      <SectionBackdrop />
 
       {showParticles && <Particles count={15} />}
 
       {backgroundImage && (
-        <motion.div className="absolute inset-0 opacity-[0.04] dark:opacity-[0.03]" style={{ y: sectionY }}>
+        <motion.div
+          className="absolute inset-0 opacity-[0.04] dark:opacity-[0.03]"
+          style={{ y: sectionY }}
+        >
           <Media resource={backgroundImage} className="w-full h-full object-cover" />
         </motion.div>
       )}
 
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-6">
-        <motion.div
-          className="text-center mb-12"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
-          variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
-        >
-          <SectionLabel code={codeLabel} />
-          <motion.h2
-            className="text-3xl md:text-4xl font-bold mb-3"
-            style={{
-              background: 'linear-gradient(135deg, #a78bfa, #7c3aed)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}
-            variants={headerVariants}
-          >
-            {title}
-          </motion.h2>
-          {subtitle && (
-            <motion.p className="text-base font-medium" style={{ color: isDark ? '#c4b5fd' : '#4b3f73' }} variants={headerVariants}>
-              {subtitle}
-            </motion.p>
-          )}
-          {description && (
-            <motion.p className="text-sm max-w-2xl mx-auto mt-3" style={{ color: isDark ? 'rgba(232,224,255,0.5)' : '#8a7bb0' }} variants={headerVariants}>
-              {description}
-            </motion.p>
-          )}
-        </motion.div>
+      <div className="relative z-10 w-full mx-auto max-w-[1500px] px-[24px] lg:px-[48px]">
+        <SectionHeading
+          code={codeLabel}
+          title={title}
+          subtitle={subtitle}
+          description={description}
+        />
 
         {displayStyle === 'carousel' && (
-          <div className="relative max-w-2xl mx-auto">
-            <div className="overflow-hidden rounded-2xl">
+          <div className="relative max-w-[1000px]">
+            <div>
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
                   key={currentIndex}
@@ -173,7 +136,12 @@ const TestimonialsBlockComponent: React.FC<Props> = ({
                   transition={{ duration: 0.4, ease: easeFluid }}
                 >
                   {displayTestimonials[currentIndex] && (
-                    <TestimonialCard testimonial={displayTestimonials[currentIndex]} renderStars={renderStars} isDark={isDark} />
+                    <TestimonialCard
+                      testimonial={displayTestimonials[currentIndex]}
+                      large
+                      renderStars={renderStars}
+                      isDark={isDark}
+                    />
                   )}
                 </motion.div>
               </AnimatePresence>
@@ -181,7 +149,7 @@ const TestimonialsBlockComponent: React.FC<Props> = ({
 
             {displayTestimonials.length > 1 && (
               <motion.div
-                className="flex items-center justify-center gap-4 mt-6"
+                className="flex items-center gap-[16px] mt-[36px]"
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -190,23 +158,39 @@ const TestimonialsBlockComponent: React.FC<Props> = ({
                 <button
                   onClick={prevSlide}
                   className="p-1.5 rounded-full transition-colors duration-200"
-                  style={{ backgroundColor: isDark ? 'rgba(23,20,42,0.8)' : 'rgba(250,247,255,0.8)', color: isDark ? '#c4b5fd' : '#7c3aed' }}
+                  style={{
+                    backgroundColor: isDark ? 'rgba(22,22,28,0.8)' : 'rgba(255,248,245,0.8)',
+                    color: isDark ? '#f5b5ae' : '#c8202b',
+                  }}
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M15 19l-7-7 7-7"
+                    />
                   </svg>
                 </button>
                 <div className="flex gap-1.5">
                   {displayTestimonials.map((_, i) => (
                     <button
                       key={i}
-                      onClick={() => { setDirection(i > currentIndex ? 1 : -1); setCurrentIndex(i) }}
+                      onClick={() => {
+                        setDirection(i > currentIndex ? 1 : -1)
+                        setCurrentIndex(i)
+                      }}
                       className="transition-all duration-500"
                       style={{
                         width: i === currentIndex ? 20 : 6,
                         height: 6,
                         borderRadius: 3,
-                        backgroundColor: i === currentIndex ? '#7c3aed' : isDark ? 'rgba(139,92,246,0.3)' : 'rgba(139,92,246,0.2)',
+                        backgroundColor:
+                          i === currentIndex
+                            ? '#c8202b'
+                            : isDark
+                              ? 'rgba(229,72,77,0.3)'
+                              : 'rgba(229,72,77,0.2)',
                       }}
                     />
                   ))}
@@ -214,10 +198,18 @@ const TestimonialsBlockComponent: React.FC<Props> = ({
                 <button
                   onClick={nextSlide}
                   className="p-1.5 rounded-full transition-colors duration-200"
-                  style={{ backgroundColor: isDark ? 'rgba(23,20,42,0.8)' : 'rgba(250,247,255,0.8)', color: isDark ? '#c4b5fd' : '#7c3aed' }}
+                  style={{
+                    backgroundColor: isDark ? 'rgba(22,22,28,0.8)' : 'rgba(255,248,245,0.8)',
+                    color: isDark ? '#f5b5ae' : '#c8202b',
+                  }}
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
+                    />
                   </svg>
                 </button>
               </motion.div>
@@ -227,15 +219,24 @@ const TestimonialsBlockComponent: React.FC<Props> = ({
 
         {(displayStyle === 'grid' || displayStyle === 'single') && (
           <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[40px] gap-y-[56px]"
             variants={{ visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } } }}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: '-50px' }}
           >
-            {(displayStyle === 'single' ? (featured.length > 0 ? [featured[0]] : testimonials?.slice(0, 1)) : testimonials)?.map((testimonial, index) => (
+            {(displayStyle === 'single'
+              ? featured.length > 0
+                ? [featured[0]]
+                : testimonials?.slice(0, 1)
+              : testimonials
+            )?.map((testimonial, index) => (
               <motion.div key={index} variants={getCardVariants()}>
-                <TestimonialCard testimonial={testimonial} renderStars={renderStars} isDark={isDark} />
+                <TestimonialCard
+                  testimonial={testimonial}
+                  renderStars={renderStars}
+                  isDark={isDark}
+                />
               </motion.div>
             ))}
           </motion.div>
@@ -249,69 +250,55 @@ const TestimonialCard: React.FC<{
   testimonial: Testimonial
   renderStars: (rating: number) => React.ReactNode
   isDark: boolean
-}> = ({ testimonial, renderStars, isDark }) => (
-  <div
-    className="relative isolate overflow-hidden rounded-2xl border p-6 h-full"
-    style={{
-      backgroundColor: isDark ? 'rgba(23,20,42,0.7)' : '#ffffff',
-      borderColor: isDark ? 'rgba(139,92,246,0.15)' : 'rgba(139,92,246,0.2)',
-      boxShadow: isDark
-        ? '0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.2)'
-        : '0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04)',
-      transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
-    }}
-    onMouseEnter={(e) => {
-      const el = e.currentTarget
-      el.style.boxShadow = isDark
-        ? '0 20px 40px -8px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.3)'
-        : '0 20px 40px -8px rgb(0 0 0 / 0.12), 0 8px 10px -6px rgb(0 0 0 / 0.04)'
-      el.style.transform = 'translateY(-3px)'
-    }}
-    onMouseLeave={(e) => {
-      const el = e.currentTarget
-      el.style.boxShadow = isDark
-        ? '0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.2)'
-        : '0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04)'
-      el.style.transform = 'translateY(0)'
-    }}
+  /** Bigger quote, for one testimonial at a time. */
+  large?: boolean
+}> = ({ testimonial, renderStars, isDark, large }) => (
+  <figure
+    className="flex h-full flex-col pt-[28px]"
+    style={{ borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.14)' : 'rgba(43,15,13,0.16)'}` }}
   >
-    <LiquidEtherBackground />
-
     <div className="flex gap-0.5 mb-4">{renderStars(testimonial.rating || 5)}</div>
 
     <blockquote
-      className="text-sm leading-relaxed mb-5 italic"
-      style={{ color: isDark ? '#c4b5fd' : '#4b3f73' }}
+      className={`font-display mb-[28px] text-balance break-words leading-[1.2] tracking-[-0.02em] ${
+        large ? 'text-[30px] md:text-[48px]' : 'text-[26px]'
+      }`}
+      style={{ color: isDark ? '#ffffff' : '#2b0f0d' }}
     >
       &ldquo;{testimonial.quote}&rdquo;
     </blockquote>
 
-    <div className="flex items-center gap-3">
+    <figcaption className="mt-auto flex items-center gap-[14px]">
       {testimonial.authorAvatar ? (
         <div
           className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0"
-          style={{ boxShadow: `0 0 0 2px ${isDark ? 'rgba(139,92,246,0.3)' : 'rgba(139,92,246,0.2)'}` }}
+          style={{
+            boxShadow: `0 0 0 2px ${isDark ? 'rgba(229,72,77,0.3)' : 'rgba(229,72,77,0.2)'}`,
+          }}
         >
           <Media resource={testimonial.authorAvatar} className="w-full h-full object-cover" />
         </div>
       ) : (
         <div
           className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
-          style={{ background: 'linear-gradient(135deg, #7c3aed, #a78bfa)' }}
+          style={{ background: 'linear-gradient(135deg, #c8202b, #f0716f)' }}
         >
-          <span className="text-white text-sm font-semibold">{testimonial.authorName?.charAt(0) || '?'}</span>
+          <span className="text-white text-sm font-semibold">
+            {testimonial.authorName?.charAt(0) || '?'}
+          </span>
         </div>
       )}
       <div>
-        <p className="text-sm font-semibold" style={{ color: isDark ? '#e8e0ff' : '#2a2140' }}>
+        <p className="text-sm font-semibold" style={{ color: isDark ? '#f5efe9' : '#2b0f0d' }}>
           {testimonial.authorName}
         </p>
-        <p className="text-xs" style={{ color: isDark ? 'rgba(232,224,255,0.45)' : '#8a7bb0' }}>
-          {testimonial.authorTitle}{testimonial.authorOrganization && `, ${testimonial.authorOrganization}`}
+        <p className="text-xs" style={{ color: isDark ? 'rgba(245,239,233,0.65)' : '#7a5850' }}>
+          {testimonial.authorTitle}
+          {testimonial.authorOrganization && `, ${testimonial.authorOrganization}`}
         </p>
       </div>
-    </div>
-  </div>
+    </figcaption>
+  </figure>
 )
 
 export { TestimonialsBlockComponent as TestimonialsBlock }

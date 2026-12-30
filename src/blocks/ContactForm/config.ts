@@ -82,6 +82,16 @@ export const ContactForm: Block = {
       defaultValue: false,
     },
     {
+      name: 'portrait',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Photo',
+      admin: {
+        description:
+          'Photo affichée à côté du formulaire (PNG détouré conseillé). Vide : photo par défaut.',
+      },
+    },
+    {
       name: 'backgroundImage',
       type: 'upload',
       relationTo: 'media',

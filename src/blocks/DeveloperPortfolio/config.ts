@@ -8,6 +8,20 @@ export const DeveloperPortfolio: Block = {
   fields: [
     anchorIdField('developerPortfolio'),
     {
+      name: 'variant',
+      type: 'select',
+      label: 'Style du hero',
+      defaultValue: 'portrait',
+      options: [
+        { label: 'Portrait + ruban 3D', value: 'portrait' },
+        { label: 'Forme en verre 3D', value: 'glass' },
+      ],
+      admin: {
+        description:
+          "Code Card, statistiques, image de fond, particules et style d'animation ne s'affichent qu'avec la forme en verre.",
+      },
+    },
+    {
       name: 'name',
       type: 'text',
       required: true,
@@ -28,6 +42,35 @@ export const DeveloperPortfolio: Block = {
       type: 'upload',
       relationTo: 'media',
       label: 'Profile Image',
+      admin: {
+        description:
+          'PNG détouré (fond transparent) conseillé pour le style Portrait. Vide : photo par défaut du site.',
+      },
+    },
+    {
+      name: 'showcaseImages',
+      type: 'upload',
+      relationTo: 'media',
+      hasMany: true,
+      maxRows: 10,
+      label: 'Images du ruban 3D',
+      admin: {
+        description: 'Style Portrait. Vide : les projets de la page sont utilisés.',
+      },
+    },
+    {
+      name: 'ctaLabel',
+      type: 'text',
+      label: 'Texte du bouton',
+      defaultValue: 'Begin a project',
+      admin: { description: 'Style Portrait.' },
+    },
+    {
+      name: 'ctaUrl',
+      type: 'text',
+      label: 'Lien du bouton',
+      defaultValue: '#contactForm',
+      admin: { description: 'Style Portrait.' },
     },
     {
       name: 'backgroundImage',

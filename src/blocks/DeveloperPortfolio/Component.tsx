@@ -5,13 +5,11 @@ import { motion, useScroll, useTransform, type Variants } from 'framer-motion'
 import type { DeveloperPortfolioBlock as DeveloperPortfolioBlockType } from '@/payload-types'
 import { Media } from '@/components/Media'
 import { useTheme } from '@/providers/Theme'
-import { LiquidEtherBackground } from '@/components/custom/LiquidEtherBackground'
-import { Starfield } from '@/components/custom/Starfield'
-import {
-  TypewriterText,
-  ParticleBackground,
-  SocialIcon,
-} from './components'
+import { GlassScene } from '@/components/custom/GlassScene'
+import { TiltCard } from '@/components/custom/TiltCard'
+import { TypewriterText, ParticleBackground, SocialIcon } from './components'
+import type { RibbonItem } from './components/ProjectRibbon'
+import { PortraitHero } from './PortraitHero'
 
 type Props = {
   disableInnerContainer?: boolean
@@ -20,7 +18,7 @@ type Props = {
 const easeOut = [0.16, 1, 0.3, 1] as const
 const easeSmooth = [0.25, 0.46, 0.45, 0.94] as const
 
-const MONO = "'JetBrains Mono', monospace"
+const MONO = 'var(--font-jetbrains-mono), monospace'
 
 const toIdentifier = (value?: string | null): string => {
   if (!value) return ''
@@ -41,7 +39,7 @@ const toIdentifier = (value?: string | null): string => {
   return /^[0-9]/.test(identifier) ? `_${identifier}` : identifier
 }
 
-const DeveloperPortfolioBlockComponent: React.FC<Props> = ({
+const GlassHero: React.FC<Props> = ({
   name,
   title,
   description,
@@ -59,8 +57,12 @@ const DeveloperPortfolioBlockComponent: React.FC<Props> = ({
 }) => {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
+  const accent = isDark ? '#f0716f' : '#b3261e'
   const sectionRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  })
 
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
   const imageScale = useTransform(scrollYProgress, [0, 1], [1, 0.95])
@@ -113,6 +115,13 @@ const DeveloperPortfolioBlockComponent: React.FC<Props> = ({
     return itemVariants
   }
 
+  // Translucent enough to let the 3D shape show through, opaque enough to read the text.
+  const glassSurface: React.CSSProperties = {
+    backdropFilter: 'blur(14px)',
+    background: isDark ? 'rgba(14,14,18,0.62)' : 'rgba(255,255,255,0.68)',
+    WebkitBackdropFilter: 'blur(14px)',
+  }
+
   const codeLines = codeCard?.lines || []
   const storedVariable = codeCard?.variableName?.trim()
   const codeVariable =
@@ -124,88 +133,103 @@ const DeveloperPortfolioBlockComponent: React.FC<Props> = ({
     <div
       ref={sectionRef}
       className="relative min-h-screen overflow-hidden will-change-transform flex items-center justify-center pt-40 pb-24 lg:pt-28 lg:pb-16"
-      style={{ backgroundColor: isDark ? '#0c0a14' : '#fbfaff' }}
+      style={{ backgroundColor: isDark ? '#0b0b0f' : '#fff8f5' }}
     >
-      <Starfield />
+      <GlassScene />
 
       {showParticles && <ParticleBackground />}
 
       {backgroundImage && (
-        <motion.div className="absolute inset-0 opacity-[0.07] dark:opacity-[0.04]" style={{ y: bgY }}>
+        <motion.div
+          className="absolute inset-0 opacity-[0.07] dark:opacity-[0.04]"
+          style={{ y: bgY }}
+        >
           <Media resource={backgroundImage} className="w-full h-full object-cover" />
         </motion.div>
       )}
 
-      {/* Background mesh + grid lines */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse 70% 60% at 80% 20%, rgba(109,40,217,0.14) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 10% 80%, rgba(124,58,237,0.08) 0%, transparent 60%)',
-        }}
-      />
+      {/* Grid lines */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(139,92,246,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.04) 1px, transparent 1px)',
+            'linear-gradient(rgba(229,72,77,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(229,72,77,0.04) 1px, transparent 1px)',
           backgroundSize: '60px 60px',
         }}
       />
 
-      <motion.div
-        className="relative z-10 w-full max-w-6xl mx-auto px-6"
-      >
+      <motion.div className="relative z-10 w-full max-w-6xl mx-auto px-6">
         <motion.div
-          className="w-full max-w-5xl"
+          className="w-full"
           variants={containerVariants}
           initial="hidden"
           animate="visible"
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <div className="text-center lg:text-left order-1">
+            <div className="text-center lg:text-left order-1 mt-28 lg:mt-0">
               {statusBadge && (
                 <motion.div
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs mb-8"
                   style={{
-                    background: 'rgba(124,58,237,0.1)',
-                    border: '1px solid rgba(124,58,237,0.25)',
-                    color: '#a78bfa',
+                    background: 'rgba(200,32,43,0.1)',
+                    border: '1px solid rgba(200,32,43,0.25)',
+                    color: accent,
                     fontWeight: 500,
                   }}
                   variants={itemVariants}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#7c3aed' }} />
+                  <span
+                    className="w-1.5 h-1.5 rounded-full animate-pulse"
+                    style={{ background: '#c8202b' }}
+                  />
                   {statusBadge}
                 </motion.div>
               )}
 
               <motion.h1
-                className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-2 will-change-transform"
-                style={{ color: isDark ? '#e8e0ff' : '#2a2140' }}
+                className="text-6xl md:text-7xl xl:text-8xl font-bold leading-[0.95] tracking-tighter mb-5 will-change-transform"
+                style={{ color: isDark ? '#f5efe9' : '#2b0f0d' }}
                 variants={getAnimationVariants()}
               >
-                {animationStyle === 'typewriter' ? (
-                  <TypewriterText text={name || ''} />
-                ) : (
-                  name
-                )}
+                {animationStyle === 'typewriter' ? <TypewriterText text={name || ''} /> : name}
               </motion.h1>
 
               <motion.div
                 className="flex items-center justify-center lg:justify-start gap-3 mb-6"
                 variants={getAnimationVariants()}
               >
-                <span className="font-semibold text-xl" style={{ color: '#a78bfa' }}>
+                <span className="font-semibold text-xl" style={{ color: accent }}>
                   {title}
                 </span>
                 {location && (
                   <>
-                    <span className="w-1 h-1 rounded-full" style={{ background: 'rgba(167,139,250,0.4)' }} />
-                    <span className="text-sm flex items-center gap-1" style={{ color: isDark ? 'rgba(232,224,255,0.45)' : 'rgba(42,33,64,0.5)' }}>
-                      <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <span
+                      className="w-1 h-1 rounded-full"
+                      style={{ background: 'rgba(240,113,111,0.4)' }}
+                    />
+                    <span
+                      className="text-sm flex items-center gap-1"
+                      style={{ color: isDark ? 'rgba(245,239,233,0.45)' : 'rgba(43,15,13,0.5)' }}
+                    >
+                      <svg
+                        width="13"
+                        height="13"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={1.8}
+                          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                        />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={1.8}
+                          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
                       </svg>
                       {location}
                     </span>
@@ -214,8 +238,8 @@ const DeveloperPortfolioBlockComponent: React.FC<Props> = ({
               </motion.div>
 
               <motion.p
-                className="text-base leading-relaxed mb-8 max-w-md mx-auto lg:mx-0 will-change-transform"
-                style={{ color: isDark ? 'rgba(232,224,255,0.55)' : 'rgba(42,33,64,0.55)', fontWeight: 300 }}
+                className="text-lg leading-relaxed mb-8 max-w-md mx-auto lg:mx-0 will-change-transform"
+                style={{ color: isDark ? 'rgba(245,239,233,0.75)' : 'rgba(43,15,13,0.75)' }}
                 variants={getAnimationVariants()}
               >
                 {description}
@@ -235,52 +259,76 @@ const DeveloperPortfolioBlockComponent: React.FC<Props> = ({
 
             <div className="order-2 flex flex-col gap-4">
               {/* Code card */}
-              <motion.div
-                className="w-full rounded-2xl overflow-hidden will-change-transform"
-                style={{ border: '1px solid rgba(139,92,246,0.18)', background: 'rgba(255,255,255,0.03)', backdropFilter: 'blur(20px)' }}
-                variants={imageVariants}
-              >
-                <div
-                  className="flex items-center gap-2 px-4 py-3 border-b"
-                  style={{ borderColor: 'rgba(139,92,246,0.12)', background: 'rgba(124,58,237,0.06)' }}
-                >
-                  <span className="w-3 h-3 rounded-full" style={{ background: '#ff5f57' }} />
-                  <span className="w-3 h-3 rounded-full" style={{ background: '#febc2e' }} />
-                  <span className="w-3 h-3 rounded-full" style={{ background: '#28c840' }} />
-                  <span className="ml-3 text-xs" style={{ color: 'rgba(167,139,250,0.6)', fontFamily: MONO }}>
-                    {codeCard?.title || 'profile.ts'}
-                  </span>
-                </div>
-                <div className="p-6" style={{ fontFamily: MONO, fontSize: '0.8rem', lineHeight: 1.8 }}>
-                  <div style={{ color: '#6d28d9' }}>
-                    const <span style={{ color: '#a78bfa' }}>{codeVariable}</span> = {'{'}
+              <motion.div className="w-full" variants={imageVariants}>
+                <TiltCard surfaceStyle={glassSurface}>
+                  <div
+                    className="flex items-center gap-2 rounded-t-2xl border-b px-4 py-3"
+                    style={{
+                      borderColor: 'rgba(229,72,77,0.12)',
+                      background: 'rgba(200,32,43,0.06)',
+                    }}
+                  >
+                    <span className="w-3 h-3 rounded-full" style={{ background: '#ff5f57' }} />
+                    <span className="w-3 h-3 rounded-full" style={{ background: '#febc2e' }} />
+                    <span className="w-3 h-3 rounded-full" style={{ background: '#28c840' }} />
+                    <span className="ml-3 text-xs" style={{ color: accent, fontFamily: MONO }}>
+                      {codeCard?.title || 'profile.ts'}
+                    </span>
                   </div>
-                  {codeLines.map((line, index) => (
-                    <div key={index} className="ml-4">
-                      <span style={{ color: '#c4b5fd' }}>{line.key}</span>
-                      <span style={{ color: isDark ? 'rgba(232,224,255,0.4)' : 'rgba(42,33,64,0.4)' }}>: </span>
-                      <span style={{ color: line.color || '#34d399' }}>{line.value}</span>
-                      <span style={{ color: isDark ? 'rgba(232,224,255,0.3)' : 'rgba(42,33,64,0.3)' }}>,</span>
+                  <div
+                    className="p-6"
+                    style={{ fontFamily: MONO, fontSize: '0.8rem', lineHeight: 1.8 }}
+                  >
+                    <div style={{ color: isDark ? '#e5484d' : '#b3261e' }}>
+                      const <span style={{ color: accent }}>{codeVariable}</span> = {'{'}
                     </div>
-                  ))}
-                  <div style={{ color: '#6d28d9' }}>{'}'}</div>
-                  {codeCard?.footerText && (
-                    <div className="mt-3 flex items-center gap-1" style={{ color: 'rgba(167,139,250,0.5)' }}>
-                      <span className="animate-pulse" style={{ color: '#7c3aed' }}>▋</span>
-                      <span>{codeCard.footerText}</span>
-                    </div>
-                  )}
-                </div>
+                    {codeLines.map((line, index) => (
+                      <div key={index} className="ml-4">
+                        <span style={{ color: isDark ? '#f5b5ae' : '#8f1d18' }}>{line.key}</span>
+                        <span
+                          style={{ color: isDark ? 'rgba(245,239,233,0.4)' : 'rgba(43,15,13,0.4)' }}
+                        >
+                          :{' '}
+                        </span>
+                        <span style={{ color: line.color || '#34d399' }}>{line.value}</span>
+                        <span
+                          style={{ color: isDark ? 'rgba(245,239,233,0.3)' : 'rgba(43,15,13,0.3)' }}
+                        >
+                          ,
+                        </span>
+                      </div>
+                    ))}
+                    <div style={{ color: isDark ? '#e5484d' : '#b3261e' }}>{'}'}</div>
+                    {codeCard?.footerText && (
+                      <div className="mt-3 flex items-center gap-1" style={{ color: accent }}>
+                        <span className="animate-pulse" style={{ color: '#c8202b' }}>
+                          ▋
+                        </span>
+                        <span>{codeCard.footerText}</span>
+                      </div>
+                    )}
+                  </div>
+                </TiltCard>
               </motion.div>
 
               {/* Profile image (optional, replaces code card) */}
               {!codeCard?.title && profileImage && (
-                <motion.div className="flex justify-center will-change-transform" variants={imageVariants} style={{ scale: imageScale, opacity: imageOpacity }}>
+                <motion.div
+                  className="flex justify-center will-change-transform"
+                  variants={imageVariants}
+                  style={{ scale: imageScale, opacity: imageOpacity }}
+                >
                   <div className="relative">
-                    <div className="absolute -inset-4 rounded-[2rem] opacity-30 blur-xl" style={{ background: 'linear-gradient(135deg, #7c3aed, #a78bfa)' }} />
+                    <div
+                      className="absolute -inset-4 rounded-[2rem] opacity-30 blur-xl"
+                      style={{ background: 'linear-gradient(135deg, #c8202b, #f0716f)' }}
+                    />
                     <div
                       className="relative w-64 h-64 md:w-72 md:h-72 rounded-2xl overflow-hidden"
-                      style={{ boxShadow: '0 0 0 1px rgba(139,92,246,0.25), 0 20px 60px -12px rgba(124,58,237,0.35)' }}
+                      style={{
+                        boxShadow:
+                          '0 0 0 1px rgba(229,72,77,0.25), 0 20px 60px -12px rgba(200,32,43,0.35)',
+                      }}
                     >
                       <Media resource={profileImage} className="w-full h-full object-cover" />
                     </div>
@@ -295,20 +343,24 @@ const DeveloperPortfolioBlockComponent: React.FC<Props> = ({
                   variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
                 >
                   {stats.map((stat, index) => (
-                    <motion.div
-                      key={index}
-                      className="relative isolate overflow-hidden rounded-xl p-4 text-center"
-                      style={{
-                        border: '1px solid rgba(139,92,246,0.12)',
-                        background: 'rgba(255,255,255,0.03)',
-                        backdropFilter: 'blur(20px)',
-                      }}
-                      variants={imageVariants}
-                    >
-                      <LiquidEtherBackground />
-
-                      <div className="text-2xl font-bold mb-0.5" style={{ color: '#c4b5fd' }}>{stat.value}</div>
-                      <div className="text-xs" style={{ color: isDark ? 'rgba(232,224,255,0.4)' : 'rgba(42,33,64,0.4)', lineHeight: 1.3 }}>{stat.label}</div>
+                    <motion.div key={index} variants={imageVariants}>
+                      <TiltCard contentClassName="p-4 text-center" surfaceStyle={glassSurface}>
+                        <div
+                          className="text-2xl font-bold mb-0.5"
+                          style={{ color: isDark ? '#f5b5ae' : '#b3261e' }}
+                        >
+                          {stat.value}
+                        </div>
+                        <div
+                          className="text-xs"
+                          style={{
+                            color: isDark ? 'rgba(245,239,233,0.75)' : 'rgba(43,15,13,0.75)',
+                            lineHeight: 1.3,
+                          }}
+                        >
+                          {stat.label}
+                        </div>
+                      </TiltCard>
                     </motion.div>
                   ))}
                 </motion.div>
@@ -320,7 +372,9 @@ const DeveloperPortfolioBlockComponent: React.FC<Props> = ({
 
       <motion.div
         className="absolute bottom-0 left-0 w-full h-32 pointer-events-none"
-        style={{ background: `linear-gradient(to top, ${isDark ? '#0c0a14' : '#fbfaff'}, transparent)` }}
+        style={{
+          background: `linear-gradient(to top, ${isDark ? '#0b0b0f' : '#fff8f5'}, transparent)`,
+        }}
       />
 
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -332,7 +386,7 @@ const DeveloperPortfolioBlockComponent: React.FC<Props> = ({
               key={index}
               className="absolute font-mono select-none will-change-transform"
               style={{
-                color: isDark ? 'rgba(124,58,237,0.08)' : 'rgba(124,58,237,0.06)',
+                color: isDark ? 'rgba(200,32,43,0.08)' : 'rgba(200,32,43,0.06)',
                 fontSize: 20,
                 left: `${xStart}%`,
                 top: `${yBase}%`,
@@ -359,4 +413,12 @@ const DeveloperPortfolioBlockComponent: React.FC<Props> = ({
   )
 }
 
-export { DeveloperPortfolioBlockComponent as DeveloperPortfolioBlock }
+export const DeveloperPortfolioBlock: React.FC<{ projects?: RibbonItem[] } & Props> = ({
+  projects,
+  ...block
+}) =>
+  block.variant === 'glass' ? (
+    <GlassHero {...block} />
+  ) : (
+    <PortraitHero {...block} projects={projects} />
+  )

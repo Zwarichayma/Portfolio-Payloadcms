@@ -36,11 +36,11 @@ export const MobileMenuContent: React.FC<MobileMenuContentProps> = ({
 
   // Get theme-aware styles
   const getStyles = () => ({
-    backgroundColor: theme === 'dark' ? '#111827' : '#ffffff',
-    borderColor: theme === 'dark' ? '#374151' : '#E5E7EB',
-    textColor: theme === 'dark' ? '#F9FAFB' : '#111827',
-    subTextColor: theme === 'dark' ? '#D1D5DB' : '#374151',
-    hoverBg: theme === 'dark' ? '#374151' : '#F9FAFB',
+    backgroundColor: theme === 'dark' ? '#0b0b0f' : '#fff8f5',
+    borderColor: theme === 'dark' ? 'rgba(255,255,255,0.14)' : 'rgba(43,15,13,0.16)',
+    textColor: theme === 'dark' ? '#ffffff' : '#2b0f0d',
+    subTextColor: theme === 'dark' ? 'rgba(245,239,233,0.7)' : '#7a5850',
+    hoverBg: theme === 'dark' ? '#2a2a30' : '#fdeae3',
     shadowColor: theme === 'dark' 
       ? '0px 1px 0px 0px rgba(255,255,255,0.1)' 
       : '0px 1px 0px 0px #BFC6CC80'
@@ -103,37 +103,17 @@ export const MobileMenuContent: React.FC<MobileMenuContentProps> = ({
                   linkType={linkType || 'custom'}
                   newTab={(menuData as Link)?.newTab || false}
                   onClick={onClose}
-                  className="w-full flex items-center justify-between py-5 px-3 -mx-3 rounded-xl transition-colors duration-200 hover:bg-gray-50 dark:hover:bg-gray-700"
+                  className="w-full flex items-center justify-between py-5 px-3 -mx-3 rounded-xl transition-colors duration-200 hover:opacity-70"
                 >
-                  <CustomText
-                    variant="h6"
-                    font="bricolage"
-                    fontWeight="medium"
-                    tracking="standard"
-                    color="custom"
-                    customColor={styles.textColor}
-                    className="leading-[100%]"
-                  >
-                    {title}
-                  </CustomText>
+                  <span className="font-display text-[34px] leading-none tracking-[-0.03em]" style={{ color: styles.textColor }}>{title}</span>
                 </CustomLink>
               ) : (
                 <>
                   <button
                     onClick={() => toggleMenu(index)}
-                    className="w-full flex items-center justify-between py-5 px-3 -mx-3 rounded-xl transition-colors duration-200 hover:bg-gray-50 dark:hover:bg-gray-700"
+                    className="w-full flex items-center justify-between py-5 px-3 -mx-3 rounded-xl transition-colors duration-200 hover:opacity-70"
                   >
-                    <CustomText
-                      variant="h6"
-                      font="bricolage"
-                      fontWeight="medium"
-                      tracking="standard"
-                      color="custom"
-                      customColor={styles.textColor}
-                      className="leading-[100%]"
-                    >
-                      {title}
-                    </CustomText>
+                    <span className="font-display text-[34px] leading-none tracking-[-0.03em]" style={{ color: styles.textColor }}>{title}</span>
                     {hasItems && (
                       <span className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full bg-gray-100 transition-colors duration-300 dark:bg-gray-700">
                         <Image

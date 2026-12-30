@@ -28,16 +28,16 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
   })
 
   const getDefaultStyles = () => ({
-    backgroundColor: theme === 'dark' ? '#1F2937' : '#FFFFFF', // gray-800 : white
+    backgroundColor: theme === 'dark' ? '#16161c' : '#FFFFFF', // gray-800 : white
     color: theme === 'dark' ? '#D1D5DB' : '#4B5563', // gray-300 : gray-600
-    borderColor: theme === 'dark' ? '#4B5563' : '#E5E7EB', // gray-600 : gray-200
+    borderColor: theme === 'dark' ? '#34343d' : '#f3d5cc', // gray-600 : gray-200
     boxShadow: theme === 'dark' 
       ? '0 1px 2px 0 rgba(0, 0, 0, 0.3)' 
       : '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
   })
 
   const getHoverStyles = () => ({
-    backgroundColor: theme === 'dark' ? '#374151' : '#F9FAFB', // gray-700 : gray-50
+    backgroundColor: theme === 'dark' ? '#24242c' : '#fff4ef', // gray-700 : gray-50
     borderColor: theme === 'dark' ? '#6B7280' : '#D1D5DB', // gray-500 : gray-300
   })
 

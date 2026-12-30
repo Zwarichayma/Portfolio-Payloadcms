@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react'
 import LiquidEther from './LiquidEther'
 import { useTheme } from '@/providers/Theme'
 
-const LIQUID_COLORS = ['#3b3168', '#6b5a8c', '#4a3d75']
+const LIQUID_COLORS = ['#5c1a1e', '#8c3a34', '#b3574a']
 
 const MAX_LIQUID_INSTANCES = 8
 
@@ -49,7 +49,7 @@ export const LiquidEtherBackground: React.FC<LiquidEtherBackgroundProps> = ({ sc
             autoResumeDelay={2500}
             autoRampDuration={0.6}
             lightMode={!isDark}
-            backgroundColor={isDark ? '#0c0a14' : '#fbfaff'}
+            backgroundColor={isDark ? '#0b0b0f' : '#fff8f5'}
             style={{ width: '100%', height: '100%' }}
           />
         </div>
@@ -60,8 +60,8 @@ export const LiquidEtherBackground: React.FC<LiquidEtherBackgroundProps> = ({ sc
           className="pointer-events-none absolute inset-0 z-[-1]"
           style={{
             background: isDark
-              ? 'linear-gradient(180deg, rgba(12,10,20,0.3) 0%, rgba(12,10,20,0.62) 100%)'
-              : 'linear-gradient(180deg, rgba(251,250,255,0.34) 0%, rgba(251,250,255,0.7) 100%)',
+              ? 'linear-gradient(180deg, rgba(11,11,15,0.3) 0%, rgba(11,11,15,0.62) 100%)'
+              : 'linear-gradient(180deg, rgba(255,248,245,0.34) 0%, rgba(255,248,245,0.7) 100%)',
           }}
         />
       )}

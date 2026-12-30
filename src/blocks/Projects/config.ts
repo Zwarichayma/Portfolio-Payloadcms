@@ -208,7 +208,7 @@ export const Projects: Block = {
       label: 'Display Style',
       options: [
         { label: 'Grid', value: 'grid' },
-        { label: 'Masonry', value: 'masonry' },
+        { label: 'Editorial (01, 02…)', value: 'masonry' },
         { label: 'Carousel', value: 'carousel' },
         { label: 'List', value: 'list' },
       ],
@@ -232,8 +232,7 @@ export const Projects: Block = {
       ],
       defaultValue: '3',
       admin: {
-        condition: (_, siblingData) =>
-          siblingData?.displayStyle === 'grid' || siblingData?.displayStyle === 'masonry',
+        condition: (_, siblingData) => siblingData?.displayStyle === 'grid',
       },
     },
     {

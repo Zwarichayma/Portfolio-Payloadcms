@@ -1,15 +1,18 @@
 'use client'
 
-import React, { useMemo, useRef } from 'react'
-import { motion, AnimatePresence, useScroll, useTransform, type Variants } from 'framer-motion'
+import React, { useMemo, useRef, useState } from 'react'
+import { ArrowUpRight } from 'lucide-react'
+import { motion, useScroll, useTransform, type Variants } from 'framer-motion'
 import type { ProjectsBlock as ProjectsBlockType } from '@/payload-types'
 import { Media } from '@/components/Media'
-import { useTheme } from '@/providers/Theme'
 import { Particles } from '@/components/custom/Particles'
-import { Starfield } from '@/components/custom/Starfield'
-import { LiquidEtherBackground } from '@/components/custom/LiquidEtherBackground'
+import { SectionBackdrop } from '@/components/custom/SectionBackdrop'
+import { SectionHeading } from '@/components/custom/SectionHeading'
+import { TiltCard } from '@/components/custom/TiltCard'
+import { rowNumber, usePalette } from '@/components/custom/usePalette'
+import { reveal3DVariants } from '@/components/custom/Reveal3D'
 
-type Skill = NonNullable<ProjectsBlockType['projects']>[0]
+type Project = NonNullable<ProjectsBlockType['projects']>[0]
 
 const CATEGORY_LABELS: Record<string, string> = {
   website: 'Web Site',
@@ -43,165 +46,228 @@ const getDisplayUrl = (url?: string | null): string => {
   }
 }
 
-interface ProjectCardProps {
-  project: Skill
-  getTechColor: (color: string) => string
-  isDark: boolean
+interface ProjectProps {
+  index: number
+  project: Project
 }
 
 const easePro = [0.19, 1, 0.22, 1] as const
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ project, getTechColor, isDark }) => {
-  const cardRef = useRef<HTMLDivElement>(null)
-  const primaryUrl = project.links?.liveUrl || project.links?.githubUrl
+const TECH_COLORS: Record<string, string> = {
+  blue: '#60a5fa',
+  green: '#4ade80',
+  indigo: '#818cf8',
+  orange: '#fb923c',
+  pink: '#f472b6',
+  purple: '#c084fc',
+  red: '#f87171',
+  teal: '#2dd4bf',
+  yellow: '#facc15',
+}
+
+const ProjectCover: React.FC<ProjectProps & { className: string; sizes: string }> = ({
+  className,
+  index,
+  project,
+  sizes,
+}) => {
+  const { isDark } = usePalette()
+  // A missing file falls back to a typographic panel instead of a broken image.
+  const [failed, setFailed] = useState(false)
+  const cover = failed ? null : project.thumbnail || project.images?.[0]?.image
+
+  return (
+    <div
+      className={`relative overflow-hidden ${className}`}
+      onErrorCapture={() => setFailed(true)}
+      style={{
+        background: isDark
+          ? 'linear-gradient(135deg, #2a0f12 0%, #7d1a20 55%, #c8202b 100%)'
+          : 'linear-gradient(135deg, #fadcd2 0%, #ee9f8c 55%, #c8202b 100%)',
+      }}
+    >
+      {cover ? (
+        <Media
+          resource={cover}
+          htmlElement={null}
+          fill
+          imgClassName="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          size={sizes}
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="font-display absolute bottom-[-0.12em] right-[0.08em] select-none text-[clamp(140px,22vw,340px)] leading-[0.8] tracking-[-0.06em] text-white/20"
+        >
+          {String(index + 1).padStart(2, '0')}
+        </span>
+      )}
+    </div>
+  )
+}
+
+const ProjectMeta: React.FC<{ project: Project }> = ({ project }) => {
+  const { accent, soft } = usePalette()
   const displayUrl = getDisplayUrl(project.links?.liveUrl)
 
   return (
-    <motion.div
-      ref={cardRef}
-      className="group relative isolate overflow-hidden rounded-2xl will-change-transform flex flex-col p-6"
-      style={{
-        backgroundColor: isDark ? '#12101c' : '#ffffff',
-        border: `1px solid ${isDark ? 'rgba(139,92,246,0.18)' : 'rgba(139,92,246,0.15)'}`,
-        boxShadow: isDark
-          ? '0 1px 2px 0 rgb(0 0 0 / 0.3), inset 0 1px 0 0 rgb(255 255 255 / 0.03)'
-          : '0 1px 2px 0 rgb(0 0 0 / 0.03), inset 0 1px 0 0 rgb(255 255 255 / 0.8)',
-        transition: 'transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.5s cubic-bezier(0.19, 1, 0.22, 1)',
-      }}
-      whileHover={{
-        y: -4,
-        boxShadow: isDark
-          ? '0 20px 40px -12px rgb(0 0 0 / 0.5), 0 0 0 1px rgba(124,58,237,0.25), inset 0 1px 0 0 rgba(255,255,255,0.05)'
-          : '0 20px 40px -12px rgb(0 0 0 / 0.08), 0 0 0 1px rgba(124,58,237,0.15), inset 0 1px 0 0 rgba(255,255,255,0.9)',
-      }}
+    <p
+      className="flex min-w-0 flex-wrap gap-x-[16px] gap-y-[4px] text-xs uppercase tracking-[0.14em]"
+      style={{ color: soft, fontFamily: 'var(--font-jetbrains-mono), monospace' }}
     >
-      <LiquidEtherBackground />
+      <span>{formatCategory(project.category) || 'Project'}</span>
+      {displayUrl && (
+        <span className="max-w-full truncate normal-case tracking-normal" style={{ color: accent }}>
+          {displayUrl}
+        </span>
+      )}
+    </p>
+  )
+}
 
-      {/* Header row: icon + title/url on the left, category badge + external link on the right */}
-      <div className="relative z-10 flex items-start justify-between gap-4 mb-4">
-        <div className="flex items-center gap-3 min-w-0">
-          {project.thumbnail ? (
-            <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 border"
-              style={{ borderColor: isDark ? 'rgba(139,92,246,0.25)' : 'rgba(139,92,246,0.2)' }}>
-              <Media resource={project.thumbnail} className="w-full h-full object-cover" />
-            </div>
-          ) : (
-            <div
-              className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-              style={{
-                backgroundColor: isDark ? 'rgba(124,58,237,0.15)' : 'rgba(124,58,237,0.1)',
-                border: `1px solid ${isDark ? 'rgba(139,92,246,0.3)' : 'rgba(139,92,246,0.25)'}`,
-              }}
-            >
-              <svg
-                className="w-5 h-5"
-                fill="none"
-                stroke={isDark ? '#a78bfa' : '#7c3aed'}
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.75}
-                  d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3a15.3 15.3 0 010 18M12 3a15.3 15.3 0 000 18"
-                />
-              </svg>
-            </div>
-          )}
+const ProjectTechs: React.FC<{ project: Project }> = ({ project }) => {
+  const { line, soft } = usePalette()
+  if (!project.technologies?.length) return null
 
-          <div className="min-w-0">
-            <h3
-              className="text-[15px] font-semibold tracking-tight leading-snug truncate"
-              style={{ color: isDark ? '#f1ecff' : '#241b3a' }}
-            >
-              {project.title}
-            </h3>
-            {displayUrl && (
-              <a
-                href={project.links?.liveUrl || undefined}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[13px] truncate block hover:underline"
-                style={{
-                  color: isDark ? '#a78bfa' : '#7c3aed',
-                  fontFamily: "'JetBrains Mono', monospace",
-                }}
-              >
-                {displayUrl}
-              </a>
-            )}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 flex-shrink-0">
+  return (
+    <ul className="flex flex-wrap gap-[8px]">
+      {project.technologies.map((tech, i) => (
+        <li
+          key={i}
+          className="inline-flex items-center gap-[8px] px-[10px] py-[5px] text-xs"
+          style={{ border: `1px solid ${line}`, color: soft }}
+        >
           <span
-            className="text-[10px] font-semibold tracking-wide uppercase px-3 py-1.5 rounded-lg whitespace-nowrap"
-            style={{
-              color: isDark ? '#a78bfa' : '#7c3aed',
-              backgroundColor: isDark ? 'rgba(124,58,237,0.12)' : 'rgba(124,58,237,0.08)',
-              border: `1px solid ${isDark ? 'rgba(139,92,246,0.3)' : 'rgba(139,92,246,0.25)'}`,
-            }}
-          >
-            {formatCategory(project.category) || 'Project'}
-          </span>
+            className="h-[6px] w-[6px] rounded-full"
+            style={{ background: TECH_COLORS[tech.color || 'blue'] || TECH_COLORS.purple }}
+          />
+          {tech.name}
+        </li>
+      ))}
+    </ul>
+  )
+}
 
-          {primaryUrl && (
-            <a
-              href={primaryUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-7 h-7 flex items-center justify-center rounded-lg transition-colors duration-200"
-              style={{
-                color: isDark ? 'rgba(232,224,255,0.5)' : '#8a7bb0',
-              }}
-              aria-label="Open project"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M7 17L17 7M17 7H8M17 7v9"
-                />
-              </svg>
-            </a>
-          )}
+const ProjectLinks: React.FC<{ project: Project }> = ({ project }) => {
+  const { accent, ink } = usePalette()
+  const links = [
+    { href: project.links?.liveUrl, label: 'View project' },
+    { href: project.links?.githubUrl, label: 'Source code' },
+  ].filter((link) => link.href)
+  if (links.length === 0) return null
+
+  return (
+    <div className="flex flex-wrap gap-x-[28px] gap-y-[10px]">
+      {links.map(({ href, label }) => (
+        <a
+          key={label}
+          href={href || undefined}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${label}: ${project.title}`}
+          className="font-display inline-flex items-center gap-[8px] pb-[3px] text-lg transition-opacity duration-200 hover:opacity-70"
+          style={{ borderBottom: `1px solid ${accent}`, color: ink }}
+        >
+          {label}
+          <ArrowUpRight size={16} style={{ color: accent }} />
+        </a>
+      ))}
+    </div>
+  )
+}
+
+/** Full-width row: image on one side, numbered text on the other, mirrored on every other row. */
+const ProjectRow: React.FC<ProjectProps> = ({ index, project }) => {
+  const { accent, ink, line, soft } = usePalette()
+  const mirrored = index % 2 === 1
+
+  return (
+    <article
+      className="group grid items-center gap-[32px] py-[48px] lg:grid-cols-2 lg:gap-[96px] lg:py-[88px]"
+      style={{ borderTop: `1px solid ${line}` }}
+    >
+      <TiltCard
+        className={`h-auto ${mirrored ? 'lg:order-2' : ''}`}
+        max={4}
+        surfaceStyle={{ display: 'none' }}
+      >
+        <ProjectCover
+          className="aspect-[5/4]"
+          index={index}
+          project={project}
+          sizes="(max-width: 1023px) 95vw, 700px"
+        />
+      </TiltCard>
+      <div className="min-w-0 break-words">
+        <p
+          className="font-display text-[72px] leading-[0.9] tracking-[-0.05em] md:text-[104px]"
+          style={{ color: accent }}
+        >
+          {rowNumber(index)}
+        </p>
+        <h3
+          className="font-display mb-[20px] mt-[20px] text-balance text-[34px] leading-[1.05] tracking-[-0.03em] md:text-[52px]"
+          style={{ color: ink }}
+        >
+          {project.title}
+        </h3>
+        <ProjectMeta project={project} />
+        {project.description && (
+          <p className="mt-[20px] max-w-[54ch] text-[17px] leading-[1.65]" style={{ color: soft }}>
+            {project.description}
+          </p>
+        )}
+        <div className="mt-[28px] flex flex-col gap-[28px]">
+          <ProjectTechs project={project} />
+          <ProjectLinks project={project} />
         </div>
       </div>
+    </article>
+  )
+}
 
-      {/* Description */}
-      {project.description && (
-        <p
-          className="relative z-10 text-[13px] leading-relaxed mb-5"
-          style={{ color: isDark ? 'rgba(232,224,255,0.55)' : '#8a7bb0' }}
-        >
-          {project.description}
-        </p>
-      )}
+/** Compact version for the grid and the carousel. */
+const ProjectCard: React.FC<ProjectProps> = ({ index, project }) => {
+  const { accent, ink, line, soft } = usePalette()
 
-      {/* Divider */}
+  return (
+    <article className="group flex h-full min-w-0 flex-col">
+      <TiltCard className="h-auto" max={6} surfaceStyle={{ display: 'none' }}>
+        <ProjectCover
+          className="aspect-[4/3]"
+          index={index}
+          project={project}
+          sizes="(max-width: 767px) 95vw, 700px"
+        />
+      </TiltCard>
       <div
-        className="relative z-10 mb-4"
-        style={{
-          borderTop: `1px solid ${isDark ? 'rgba(139,92,246,0.12)' : 'rgba(139,92,246,0.12)'}`,
-        }}
-      />
-
-      {/* Tech tags */}
-      {project.technologies && project.technologies.length > 0 && (
-        <div className="relative z-10 flex flex-wrap gap-2 mt-auto">
-          {project.technologies.map((tech, i) => (
-            <span
-              key={i}
-              className={`text-[11px] px-2.5 py-1 rounded-md border border-current/20 ${getTechColor(tech.color || 'blue')}`}
-              style={{ fontFamily: "'JetBrains Mono', monospace" }}
-            >
-              {tech.name}
-            </span>
-          ))}
+        className="mt-[24px] flex min-w-0 flex-1 gap-[18px] break-words pt-[20px]"
+        style={{ borderTop: `1px solid ${line}` }}
+      >
+        <span
+          className="font-display text-[32px] leading-none tracking-[-0.04em]"
+          style={{ color: accent }}
+        >
+          {rowNumber(index)}
+        </span>
+        <div className="flex min-w-0 flex-1 flex-col gap-[14px]">
+          <h3
+            className="font-display text-[28px] leading-[1.1] tracking-[-0.025em]"
+            style={{ color: ink }}
+          >
+            {project.title}
+          </h3>
+          <ProjectMeta project={project} />
+          {project.description && (
+            <p className="text-[15px] leading-relaxed" style={{ color: soft }}>
+              {project.description}
+            </p>
+          )}
+          <ProjectTechs project={project} />
+          <ProjectLinks project={project} />
         </div>
-      )}
-    </motion.div>
+      </div>
+    </article>
   )
 }
 
@@ -223,8 +289,7 @@ const ProjectsBlockComponent: React.FC<Props> = ({
   backgroundImage,
   disableInnerContainer: _disableInnerContainer,
 }) => {
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
+  const { accent, ink, page, soft } = usePalette()
   const sectionRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] })
   const sectionY = useTransform(scrollYProgress, [0, 1], ['6%', '-6%'])
@@ -247,37 +312,17 @@ const ProjectsBlockComponent: React.FC<Props> = ({
 
   const getGridCols = () => {
     switch (itemsPerRow) {
-      case '1': return 'grid-cols-1 md:grid-cols-1'
-      case '2': return 'grid-cols-1 md:grid-cols-2'
-      case '3': return 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
-      case '4': return 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4'
-      default: return 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+      case '1':
+        return 'grid-cols-1 md:grid-cols-1'
+      case '2':
+        return 'grid-cols-1 md:grid-cols-2'
+      case '3':
+        return 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+      case '4':
+        return 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4'
+      default:
+        return 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
     }
-  }
-
-  const getTechColor = (color: string) => {
-    const colors: Record<string, string> = {
-      blue: 'bg-blue-100/80 text-blue-700 dark:bg-blue-900/20 dark:text-blue-300',
-      purple: 'bg-purple-100/80 text-purple-700 dark:bg-purple-900/20 dark:text-purple-300',
-      green: 'bg-green-100/80 text-green-700 dark:bg-green-900/20 dark:text-green-300',
-      orange: 'bg-orange-100/80 text-orange-700 dark:bg-orange-900/20 dark:text-orange-300',
-      red: 'bg-red-100/80 text-red-700 dark:bg-red-900/20 dark:text-red-300',
-      pink: 'bg-pink-100/80 text-pink-700 dark:bg-pink-900/20 dark:text-pink-300',
-      teal: 'bg-teal-100/80 text-teal-700 dark:bg-teal-900/20 dark:text-teal-300',
-      indigo: 'bg-indigo-100/80 text-indigo-700 dark:bg-indigo-900/20 dark:text-indigo-300',
-      yellow: 'bg-yellow-100/80 text-yellow-700 dark:bg-yellow-900/20 dark:text-yellow-300',
-    }
-    return colors[color] || colors.purple
-  }
-
-  const headerVariants: Variants = {
-    hidden: { y: 30, opacity: 0 },
-    visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: easePro } },
-  }
-
-  const cardVariants: Variants = {
-    hidden: { y: 40, opacity: 0, scale: 0.97 },
-    visible: { y: 0, opacity: 1, scale: 1, transition: { duration: 0.6, ease: easePro } },
   }
 
   const getCardVariants = (): Variants => {
@@ -292,184 +337,114 @@ const ProjectsBlockComponent: React.FC<Props> = ({
           hidden: { y: 60, opacity: 0 },
           visible: { y: 0, opacity: 1, transition: { duration: 0.7, ease: easePro } },
         }
-      case 'stagger':
-        return cardVariants
       default:
-        return cardVariants
+        return reveal3DVariants
     }
   }
 
   return (
     <div
       ref={sectionRef}
-      className="relative py-16 md:py-24 overflow-hidden will-change-transform"
-      style={{ backgroundColor: isDark ? '#0c0a14' : '#fbfaff' }}
+      className="relative py-[80px] md:py-[136px] overflow-hidden will-change-transform"
+      style={{ backgroundColor: page }}
     >
-      <Starfield />
+      <SectionBackdrop />
 
       {showParticles && <Particles count={20} />}
 
       {backgroundImage && (
-        <motion.div className="absolute inset-0 opacity-[0.04] dark:opacity-[0.03]" style={{ y: sectionY }}>
+        <motion.div
+          className="absolute inset-0 opacity-[0.04] dark:opacity-[0.03]"
+          style={{ y: sectionY }}
+        >
           <Media resource={backgroundImage} className="w-full h-full object-cover" />
         </motion.div>
       )}
 
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-8 md:px-12 lg:px-16">
-        <motion.div
-          className="text-center mb-12"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
-          variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
-        >
-          {codeLabel && (
-            <motion.span
-              className="inline-block mb-3 text-xs px-3 py-1 rounded"
-              style={{
-                background: 'rgba(124,58,237,0.12)',
-                color: '#a78bfa',
-                border: '1px solid rgba(124,58,237,0.2)',
-                fontFamily: "'JetBrains Mono', monospace",
-              }}
-              variants={headerVariants}
-            >
-              {codeLabel}
-            </motion.span>
-          )}
-          <motion.h2
-            className="text-3xl md:text-4xl font-bold mb-3"
-            style={{
-              background: 'linear-gradient(135deg, #a78bfa, #7c3aed)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}
-            variants={headerVariants}
-          >
-            {title}
-          </motion.h2>
-          {subtitle && (
-            <motion.p className="text-base font-medium" style={{ color: isDark ? '#c4b5fd' : '#4b3f73' }} variants={headerVariants}>
-              {subtitle}
-            </motion.p>
-          )}
-          {description && (
-            <motion.p className="text-sm max-w-2xl mx-auto mt-3" style={{ color: isDark ? 'rgba(232,224,255,0.5)' : '#8a7bb0' }} variants={headerVariants}>
-              {description}
-            </motion.p>
-          )}
-        </motion.div>
+      <div className="relative z-10 w-full mx-auto max-w-[1500px] px-[24px] lg:px-[48px]">
+        <SectionHeading
+          code={codeLabel}
+          title={title}
+          subtitle={subtitle}
+          description={description}
+        />
 
         {showFilters && categories.length > 1 && (
           <motion.div
-            className="flex flex-wrap justify-center gap-2 mb-10"
+            className="mb-[40px] flex flex-wrap gap-x-[28px] gap-y-[10px]"
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, ease: easePro }}
           >
             {categories.map((category) => (
-              <motion.button
+              <button
                 key={category}
+                type="button"
+                aria-pressed={activeFilter === category}
                 onClick={() => setActiveFilter(category)}
-                className="px-4 py-1.5 rounded-lg text-xs font-medium transition-all duration-200"
+                className="font-display pb-[4px] text-xl transition-colors duration-200"
                 style={{
-                  backgroundColor: activeFilter === category
-                    ? isDark ? 'rgba(124,58,237,0.2)' : 'rgba(124,58,237,0.1)'
-                    : isDark ? 'rgba(23,20,42,0.5)' : 'rgba(250,247,255,0.8)',
-                  color: activeFilter === category
-                    ? isDark ? '#a78bfa' : '#7c3aed'
-                    : isDark ? '#c4b5fd' : '#8a7bb0',
-                  borderColor: activeFilter === category
-                    ? isDark ? 'rgba(124,58,237,0.3)' : 'rgba(124,58,237,0.2)'
-                    : 'transparent',
-                  borderWidth: 1,
+                  borderBottom: `1px solid ${activeFilter === category ? accent : 'transparent'}`,
+                  color: activeFilter === category ? ink : soft,
                 }}
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
               >
                 {category === 'all' ? 'All' : formatCategory(category)}
-              </motion.button>
+              </button>
             ))}
           </motion.div>
         )}
 
+        {/* Keyed by filter: a new list must replay its reveal, or its cards would stay hidden */}
         {displayStyle === 'carousel' ? (
-          <div className="overflow-hidden -mx-8 md:-mx-12 lg:-mx-16">
+          <div className="overflow-hidden -mx-[24px] lg:-mx-[48px]">
             <motion.div
-              className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide px-8 md:px-12 lg:px-16"
+              key={activeFilter}
+              className="flex gap-[32px] overflow-x-auto pb-[16px] snap-x snap-mandatory scrollbar-hide px-[24px] lg:px-[48px]"
               variants={{ visible: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } } }}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: '-50px' }}
             >
-              <AnimatePresence mode="wait">
-                {filteredProjects.map((project, index) => (
-                  <motion.div
-                    key={project.title || index}
-                    variants={getCardVariants()}
-                    layout
-                    className="min-w-[340px] md:min-w-[380px] snap-start flex-shrink-0"
-                  >
-                    <ProjectCard
-                      project={project}
-                      getTechColor={getTechColor}
-                      isDark={isDark}
-                    />
-                  </motion.div>
-                ))}
-              </AnimatePresence>
+              {filteredProjects.map((project, index) => (
+                <motion.div
+                  key={project.id || index}
+                  variants={getCardVariants()}
+                  className="w-[82vw] max-w-[440px] snap-start flex-shrink-0"
+                >
+                  <ProjectCard index={index} project={project} />
+                </motion.div>
+              ))}
             </motion.div>
           </div>
-        ) : displayStyle === 'list' ? (
+        ) : displayStyle === 'list' || displayStyle === 'masonry' ? (
           <motion.div
-            className="max-w-3xl mx-auto space-y-5"
+            key={activeFilter}
             variants={{ visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } } }}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: '-50px' }}
           >
-            <AnimatePresence mode="wait">
-              {filteredProjects.map((project, index) => (
-                <motion.div
-                  key={project.title || index}
-                  variants={getCardVariants()}
-                  layout
-                >
-                  <ProjectCard
-                    project={project}
-                    getTechColor={getTechColor}
-                    isDark={isDark}
-                  />
-                </motion.div>
-              ))}
-            </AnimatePresence>
+            {filteredProjects.map((project, index) => (
+              <motion.div key={project.id || index} variants={getCardVariants()}>
+                <ProjectRow index={index} project={project} />
+              </motion.div>
+            ))}
           </motion.div>
         ) : (
           <motion.div
-            className={`container grid ${getGridCols()} gap-5 justify-items-center`}
+            key={activeFilter}
+            className={`grid ${getGridCols()} gap-x-[40px] gap-y-[72px]`}
             variants={{ visible: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } } }}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: '-50px' }}
           >
-            <AnimatePresence mode="wait">
-              {filteredProjects.map((project, index) => (
-                <motion.div
-                  key={project.title || index}
-                  variants={getCardVariants()}
-                  layout
-                  className="w-full"
-                >
-                  <ProjectCard
-                    project={project}
-                    getTechColor={getTechColor}
-                    isDark={isDark}
-                  />
-                </motion.div>
-              ))}
-            </AnimatePresence>
+            {filteredProjects.map((project, index) => (
+              <motion.div key={project.id || index} variants={getCardVariants()} className="w-full">
+                <ProjectCard index={index} project={project} />
+              </motion.div>
+            ))}
           </motion.div>
         )}
       </div>

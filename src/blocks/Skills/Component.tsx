@@ -11,7 +11,8 @@ import { SkillCategoryCard } from './components/SkillCategoryCard'
 import { ProgressBar } from './components/ProgressBar'
 import { CircularProgress } from './components/CircularProgress'
 import { ParticleBackground } from './components/ParticleBackground'
-import { Starfield } from '@/components/custom/Starfield'
+import { SectionBackdrop } from '@/components/custom/SectionBackdrop'
+import { SectionHeading } from '@/components/custom/SectionHeading'
 
 type Props = {
   disableInnerContainer?: boolean
@@ -115,16 +116,16 @@ const SkillsBlockComponent: React.FC<Props> = ({
 
   return (
     <div
-      className="relative py-16 md:py-24 overflow-hidden transition-colors duration-300"
+      className="relative py-[80px] md:py-[136px] overflow-hidden transition-colors duration-300"
       style={{
-        backgroundColor: theme === 'dark' ? '#0c0a14' : '#fbfaff',
+        backgroundColor: theme === 'dark' ? '#0b0b0f' : '#fff8f5',
       }}
     >
-      {/* Starfield background (reference design) */}
-      <Starfield />
+      {/* SectionBackdrop background (reference design) */}
+      <SectionBackdrop />
 
       {showParticles && <ParticleBackground />}
-      
+
       {backgroundImage && (
         <div className="absolute inset-0 opacity-10 dark:opacity-5">
           <Media resource={backgroundImage} className="w-full h-full object-cover" />
@@ -132,98 +133,74 @@ const SkillsBlockComponent: React.FC<Props> = ({
       )}
 
       <motion.div
-        className="relative z-10 mx-auto max-w-4xl px-6"
+        className="relative z-10 mx-auto max-w-[1500px] px-[24px] lg:px-[48px]"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
         {/* Header Section */}
-        <div className="text-center mb-16">
-          {codeLabel && (
-            <motion.span
-              className="inline-block mb-3 text-xs px-3 py-1 rounded"
-              style={{
-                background: 'rgba(124,58,237,0.12)',
-                color: '#a78bfa',
-                border: '1px solid rgba(124,58,237,0.2)',
-                fontFamily: "'JetBrains Mono', monospace",
-              }}
-              variants={getAnimationVariants()}
-            >
-              {codeLabel}
-            </motion.span>
-          )}
-          <motion.h2
-            className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 bg-linear-to-r from-[#a78bfa] to-[#7c3aed] bg-clip-text text-transparent"
-            variants={getAnimationVariants()}
-          >
-            {title}
-          </motion.h2>
-
-          {subtitle && (
-            <motion.h3
-              className="text-xl md:text-2xl text-[#4b3f73] dark:text-[#c4b5fd] mb-6 transition-colors duration-300"
-              variants={getAnimationVariants()}
-            >
-              {subtitle}
-            </motion.h3>
-          )}
-
-          {description && (
-            <motion.p
-              className="text-lg text-[#8a7bb0] dark:text-[rgba(232,224,255,0.5)] max-w-3xl mx-auto transition-colors duration-300"
-              variants={getAnimationVariants()}
-            >
-              {description}
-            </motion.p>
-          )}
-        </div>
+        <SectionHeading
+          code={codeLabel}
+          title={title}
+          subtitle={subtitle}
+          description={description}
+        />
 
         {/* Skills Display — category cards with skill bars (reference design) */}
         {skills &&
           skills.length > 0 &&
           (displayStyle === 'grid' || displayStyle === 'grid2' || displayStyle === 'grid4') && (
-          <div
-            className={`grid gap-4 ${
-              displayStyle === 'grid4'
-                ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4'
-                : displayStyle === 'grid2'
-                  ? 'grid-cols-1 md:grid-cols-2'
-                  : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
-            }`}
-          >
-            {Array.from(new Set(skills.map((s) => getSkillCategoryKey(s)))).map((category, ci) => (
-              <SkillCategoryCard
-                key={category}
-                category={category}
-                skills={skills.filter((s) => getSkillCategoryKey(s) === category)}
-                index={ci}
-              />
-            ))}
-          </div>
-        )}
+            <div
+              className={`grid gap-x-[64px] gap-y-[56px] ${
+                displayStyle === 'grid4'
+                  ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4'
+                  : displayStyle === 'grid2'
+                    ? 'grid-cols-1 md:grid-cols-2'
+                    : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+              }`}
+            >
+              {Array.from(new Set(skills.map((s) => getSkillCategoryKey(s)))).map(
+                (category, ci) => (
+                  <SkillCategoryCard
+                    key={category}
+                    category={category}
+                    skills={skills.filter((s) => getSkillCategoryKey(s) === category)}
+                    index={ci}
+                  />
+                ),
+              )}
+            </div>
+          )}
 
         {/* Progress / Circular Display */}
-        {skills && skills.length > 0 && (displayStyle === 'progress' || displayStyle === 'circular') && (
-          <motion.div className={`grid ${getGridColumns()} gap-6`} variants={containerVariants}>
-            {skills.map((skill, index) => (
-              <motion.div
-                key={index}
-                variants={getAnimationVariants()}
-                whileHover={{ scale: 1.05 }}
-                className="transition-transform duration-300"
-              >
-                {displayStyle === 'progress' && (
-                  <ProgressBar skill={skill} gradientColor={getCategoryColor(skill.category || 'other')} />
-                )}
+        {skills &&
+          skills.length > 0 &&
+          (displayStyle === 'progress' || displayStyle === 'circular') && (
+            <motion.div className={`grid ${getGridColumns()} gap-6`} variants={containerVariants}>
+              {skills.map((skill, index) => (
+                <motion.div
+                  key={index}
+                  variants={getAnimationVariants()}
+                  whileHover={{ scale: 1.05 }}
+                  className="transition-transform duration-300"
+                >
+                  {displayStyle === 'progress' && (
+                    <ProgressBar
+                      skill={skill}
+                      gradientColor={getCategoryColor(skill.category || 'other')}
+                    />
+                  )}
 
-                {displayStyle === 'circular' && (
-                  <CircularProgress skill={skill} gradientColor={getCategoryColor(skill.category || 'other')} />
-                )}
-              </motion.div>
-            ))}
-          </motion.div>
-        )}
+                  {displayStyle === 'circular' && (
+                    <CircularProgress
+                      skill={skill}
+                      gradientColor={getCategoryColor(skill.category || 'other')}
+                    />
+                  )}
+                </motion.div>
+              ))}
+            </motion.div>
+          )}
 
         {/* Scroll Carousel Display Style */}
         {skills && skills.length > 0 && displayStyle === 'cardSwap' && (
@@ -254,11 +231,11 @@ const SkillsBlockComponent: React.FC<Props> = ({
               type="button"
               onClick={() => scrollCarousel('left')}
               aria-label="Précédent"
-              className="absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border transition-colors duration-200 hover:border-[#7c3aed]"
+              className="absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border transition-colors duration-200 hover:border-[#c8202b]"
               style={{
-                background: isDark ? 'rgba(23,20,42,0.85)' : 'rgba(255,255,255,0.9)',
-                borderColor: 'rgba(139,92,246,0.3)',
-                color: '#a78bfa',
+                background: isDark ? 'rgba(22,22,28,0.85)' : 'rgba(255,255,255,0.9)',
+                borderColor: 'rgba(229,72,77,0.3)',
+                color: '#f0716f',
                 backdropFilter: 'blur(10px)',
               }}
             >
@@ -268,11 +245,11 @@ const SkillsBlockComponent: React.FC<Props> = ({
               type="button"
               onClick={() => scrollCarousel('right')}
               aria-label="Suivant"
-              className="absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border transition-colors duration-200 hover:border-[#7c3aed]"
+              className="absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border transition-colors duration-200 hover:border-[#c8202b]"
               style={{
-                background: isDark ? 'rgba(23,20,42,0.85)' : 'rgba(255,255,255,0.9)',
-                borderColor: 'rgba(139,92,246,0.3)',
-                color: '#a78bfa',
+                background: isDark ? 'rgba(22,22,28,0.85)' : 'rgba(255,255,255,0.9)',
+                borderColor: 'rgba(229,72,77,0.3)',
+                color: '#f0716f',
                 backdropFilter: 'blur(10px)',
               }}
             >
@@ -284,49 +261,53 @@ const SkillsBlockComponent: React.FC<Props> = ({
         {/* Chart Display Style */}
         {displayStyle === 'chart' && skills && skills.length > 0 && (
           <motion.div
-            className="bg-white/70 dark:bg-[#17142a] rounded-2xl p-8 shadow-2xl backdrop-blur-sm border border-[#e9e2ff] dark:border-purple-500/20"
+            className="bg-white/70 dark:bg-[#16161c] rounded-2xl p-8 shadow-2xl backdrop-blur-sm border border-[#f3d5cc] dark:border-purple-500/20"
             variants={getAnimationVariants()}
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* Skills by Category */}
               <div>
-                <h4 className="text-xl font-semibold mb-6 text-[#2a2140] dark:text-white">
+                <h4 className="text-xl font-semibold mb-6 text-[#2b0f0d] dark:text-white">
                   Skills by Category
                 </h4>
                 <div className="space-y-4">
-                  {Array.from(new Set(skills.map((skill) => skill.category))).map((category, index) => {
-                    const categorySkills = skills.filter((skill) => skill.category === category)
-                    const avgPercentage =
-                      categorySkills.reduce((sum, skill) => sum + (skill.percentage || 0), 0) /
-                      categorySkills.length
+                  {Array.from(new Set(skills.map((skill) => skill.category))).map(
+                    (category, index) => {
+                      const categorySkills = skills.filter((skill) => skill.category === category)
+                      const avgPercentage =
+                        categorySkills.reduce((sum, skill) => sum + (skill.percentage || 0), 0) /
+                        categorySkills.length
 
-                    return (
-                      <div key={index} className="relative">
-                        <div className="flex justify-between mb-2">
-                          <span className="text-sm font-medium text-[#4b3f73] dark:text-[#c4b5fd] capitalize">
-                            {category}
-                          </span>
-                          <span className="text-sm text-[#8a7bb0] dark:text-[rgba(232,224,255,0.5)]">
-                            {Math.round(avgPercentage)}%
-                          </span>
+                      return (
+                        <div key={index} className="relative">
+                          <div className="flex justify-between mb-2">
+                            <span className="text-sm font-medium text-[#5c3a34] dark:text-[#f5b5ae] capitalize">
+                              {category}
+                            </span>
+                            <span className="text-sm text-[#7a5850] dark:text-[rgba(245,239,233,0.5)]">
+                              {Math.round(avgPercentage)}%
+                            </span>
+                          </div>
+                          <div className="w-full bg-[#f3d5cc] dark:bg-[#2a2a30] rounded-full h-2">
+                            <motion.div
+                              className={`h-2 rounded-full bg-linear-to-r ${getCategoryColor(category || 'other')}`}
+                              initial={{ width: 0 }}
+                              animate={{ width: `${avgPercentage}%` }}
+                              transition={{ duration: 1, delay: index * 0.1 }}
+                            />
+                          </div>
                         </div>
-                        <div className="w-full bg-[#e9e2ff] dark:bg-[#2a2640] rounded-full h-2">
-                          <motion.div
-                            className={`h-2 rounded-full bg-linear-to-r ${getCategoryColor(category || 'other')}`}
-                            initial={{ width: 0 }}
-                            animate={{ width: `${avgPercentage}%` }}
-                            transition={{ duration: 1, delay: index * 0.1 }}
-                          />
-                        </div>
-                      </div>
-                    )
-                  })}
+                      )
+                    },
+                  )}
                 </div>
               </div>
 
               {/* Top Skills */}
               <div>
-                <h4 className="text-xl font-semibold mb-6 text-[#2a2140] dark:text-white">Top Skills</h4>
+                <h4 className="text-xl font-semibold mb-6 text-[#2b0f0d] dark:text-white">
+                  Top Skills
+                </h4>
                 <div className="space-y-3">
                   {[...skills]
                     .sort((a, b) => (b.percentage || 0) - (a.percentage || 0))
@@ -340,10 +321,10 @@ const SkillsBlockComponent: React.FC<Props> = ({
                         )}
                         <div className="flex-1">
                           <div className="flex justify-between items-center">
-                            <span className="text-sm font-medium text-[#2a2140] dark:text-white">
+                            <span className="text-sm font-medium text-[#2b0f0d] dark:text-white">
                               {skill.name}
                             </span>
-                            <span className="text-sm text-[#8a7bb0] dark:text-[rgba(232,224,255,0.5)]">
+                            <span className="text-sm text-[#7a5850] dark:text-[rgba(245,239,233,0.5)]">
                               {skill.percentage}%
                             </span>
                           </div>
@@ -356,39 +337,6 @@ const SkillsBlockComponent: React.FC<Props> = ({
           </motion.div>
         )}
       </motion.div>
-
-      {/* Animated background elements */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {['{', '}', '<', '>', '/', '*', '+', '='].map((symbol, index) => (
-          <motion.div
-            key={index}
-            className="absolute text-[#7c3aed]/10 dark:text-[#a78bfa]/10 text-4xl font-mono"
-            initial={{
-              x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1000),
-              y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 800),
-              opacity: 0,
-              rotate: 0,
-            }}
-            animate={{
-              y: [null, -30, 0],
-              opacity: [0, 0.3, 0],
-              rotate: [0, 360],
-            }}
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-              delay: index * 0.8,
-              ease: 'easeInOut',
-            }}
-            style={{
-              left: `${Math.random() * 90}%`,
-              top: `${Math.random() * 90}%`,
-            }}
-          >
-            {symbol}
-          </motion.div>
-        ))}
-      </div>
     </div>
   )
 }

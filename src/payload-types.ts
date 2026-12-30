@@ -802,10 +802,29 @@ export interface DeveloperPortfolioBlock {
    * Unique ID for this section (anchor links, e.g. #services).
    */
   anchorId?: string | null;
+  /**
+   * Code Card, statistiques, image de fond, particules et style d'animation ne s'affichent qu'avec la forme en verre.
+   */
+  variant?: ('portrait' | 'glass') | null;
   name: string;
   title?: string | null;
   description?: string | null;
+  /**
+   * PNG détouré (fond transparent) conseillé pour le style Portrait. Vide : photo par défaut du site.
+   */
   profileImage?: (string | null) | Media;
+  /**
+   * Style Portrait. Vide : les projets de la page sont utilisés.
+   */
+  showcaseImages?: (string | Media)[] | null;
+  /**
+   * Style Portrait.
+   */
+  ctaLabel?: string | null;
+  /**
+   * Style Portrait.
+   */
+  ctaUrl?: string | null;
   backgroundImage?: (string | null) | Media;
   socialLinks?:
     | {
@@ -1210,6 +1229,10 @@ export interface ContactFormBlock {
       }[]
     | null;
   showParticles?: boolean | null;
+  /**
+   * Photo affichée à côté du formulaire (PNG détouré conseillé). Vide : photo par défaut.
+   */
+  portrait?: (string | null) | Media;
   backgroundImage?: (string | null) | Media;
   id?: string | null;
   blockName?: string | null;
@@ -1746,10 +1769,14 @@ export interface FormBlockSelect<T extends boolean = true> {
  */
 export interface DeveloperPortfolioBlockSelect<T extends boolean = true> {
   anchorId?: T;
+  variant?: T;
   name?: T;
   title?: T;
   description?: T;
   profileImage?: T;
+  showcaseImages?: T;
+  ctaLabel?: T;
+  ctaUrl?: T;
   backgroundImage?: T;
   socialLinks?:
     | T
@@ -2035,6 +2062,7 @@ export interface ContactFormBlockSelect<T extends boolean = true> {
         id?: T;
       };
   showParticles?: T;
+  portrait?: T;
   backgroundImage?: T;
   id?: T;
   blockName?: T;

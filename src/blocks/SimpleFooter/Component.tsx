@@ -27,17 +27,17 @@ const SimpleFooterBlockComponent: React.FC<Props> = ({
     <footer
       className="py-8"
       style={{
-        borderTop: '1px solid rgba(139,92,246,0.1)',
-        backgroundColor: isDark ? '#0c0a14' : '#fbfaff',
+        borderTop: '1px solid rgba(229,72,77,0.1)',
+        backgroundColor: isDark ? '#0b0b0f' : '#fff8f5',
       }}
     >
-      <div className="mx-auto max-w-6xl px-6 text-center">
+      <div className="mx-auto max-w-[1500px] px-[24px] text-center lg:px-[48px]">
         {hasExtra && (
           <div className="mb-6">
             {title && (
               <p
-                className="mb-1 text-sm font-semibold"
-                style={{ color: isDark ? '#c4b5fd' : '#4b3f73' }}
+                className="font-display mb-[8px] text-[40px] leading-none tracking-[-0.03em]"
+                style={{ color: isDark ? '#f5b5ae' : '#5c3a34' }}
               >
                 {title}
               </p>
@@ -46,7 +46,7 @@ const SimpleFooterBlockComponent: React.FC<Props> = ({
             {tagline && (
               <p
                 className="mb-4 text-xs"
-                style={{ color: isDark ? 'rgba(232,224,255,0.45)' : '#8a7bb0' }}
+                style={{ color: isDark ? 'rgba(245,239,233,0.45)' : '#7a5850' }}
               >
                 {tagline}
               </p>
@@ -66,8 +66,8 @@ const SimpleFooterBlockComponent: React.FC<Props> = ({
                   <a
                     key={index}
                     href={link.url || '#'}
-                    className="text-xs transition-colors duration-300 hover:text-[#a78bfa]"
-                    style={{ color: isDark ? '#c4b5fd' : '#4b3f73' }}
+                    className="text-xs transition-colors duration-300 hover:text-[#f0716f]"
+                    style={{ color: isDark ? '#f5b5ae' : '#5c3a34' }}
                   >
                     {link.label}
                   </a>
@@ -81,8 +81,8 @@ const SimpleFooterBlockComponent: React.FC<Props> = ({
           <p
             className="text-xs"
             style={{
-              color: isDark ? 'rgba(232,224,255,0.25)' : 'rgba(42,33,64,0.4)',
-              fontFamily: "'JetBrains Mono', monospace",
+              color: isDark ? 'rgba(245,239,233,0.55)' : '#7a5850',
+              fontFamily: 'var(--font-jetbrains-mono), monospace',
             }}
           >
             {copyright}

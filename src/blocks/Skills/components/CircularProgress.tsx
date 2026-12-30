@@ -44,8 +44,8 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({ skill }) => 
       onMouseMove={handleMouseMove}
       className="group relative overflow-hidden rounded-2xl will-change-transform flex flex-col items-center p-6 h-full"
       style={{
-        backgroundColor: isDark ? 'rgba(23,20,42,0.6)' : 'rgba(255,255,255,0.7)',
-        borderColor: isDark ? 'rgba(139,92,246,0.15)' : 'rgba(139,92,246,0.2)',
+        backgroundColor: isDark ? 'rgba(22,22,28,0.6)' : 'rgba(255,255,255,0.7)',
+        borderColor: isDark ? 'rgba(229,72,77,0.15)' : 'rgba(229,72,77,0.2)',
         backdropFilter: 'blur(12px)',
         WebkitBackdropFilter: 'blur(12px)',
         boxShadow: isDark
@@ -57,8 +57,8 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({ skill }) => 
       whileHover={{
         y: -4,
         boxShadow: isDark
-          ? '0 20px 40px -12px rgb(0 0 0 / 0.5), 0 0 0 1px rgba(124,58,237,0.2), inset 0 1px 0 0 rgba(255,255,255,0.05)'
-          : '0 20px 40px -12px rgb(0 0 0 / 0.08), 0 0 0 1px rgba(124,58,237,0.15), inset 0 1px 0 0 rgba(255,255,255,0.9)',
+          ? '0 20px 40px -12px rgb(0 0 0 / 0.5), 0 0 0 1px rgba(200,32,43,0.2), inset 0 1px 0 0 rgba(255,255,255,0.05)'
+          : '0 20px 40px -12px rgb(0 0 0 / 0.08), 0 0 0 1px rgba(200,32,43,0.15), inset 0 1px 0 0 rgba(255,255,255,0.9)',
       }}
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -69,8 +69,8 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({ skill }) => 
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-2xl"
         style={{
           background: isDark
-            ? `radial-gradient(600px circle at ${mousePos.x}% ${mousePos.y}%, rgba(124,58,237,0.06), transparent 60%)`
-            : `radial-gradient(600px circle at ${mousePos.x}% ${mousePos.y}%, rgba(124,58,237,0.04), transparent 60%)`,
+            ? `radial-gradient(600px circle at ${mousePos.x}% ${mousePos.y}%, rgba(200,32,43,0.06), transparent 60%)`
+            : `radial-gradient(600px circle at ${mousePos.x}% ${mousePos.y}%, rgba(200,32,43,0.04), transparent 60%)`,
         }}
       />
 
@@ -79,8 +79,8 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({ skill }) => 
         <div
           className="w-14 h-14 rounded-xl overflow-hidden flex items-center justify-center mb-4"
           style={{
-            backgroundColor: isDark ? 'rgba(124,58,237,0.12)' : 'rgba(124,58,237,0.08)',
-            border: '1px solid rgba(139,92,246,0.2)',
+            backgroundColor: isDark ? 'rgba(200,32,43,0.12)' : 'rgba(200,32,43,0.08)',
+            border: '1px solid rgba(229,72,77,0.2)',
           }}
         >
           <Media resource={skill.icon} className="w-9 h-9 object-contain" />
@@ -94,7 +94,7 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({ skill }) => 
             cx="60"
             cy="60"
             r={radius}
-            stroke={isDark ? 'rgba(255,255,255,0.08)' : 'rgba(124,58,237,0.12)'}
+            stroke={isDark ? 'rgba(255,255,255,0.08)' : 'rgba(200,32,43,0.12)'}
             strokeWidth="8"
             fill="transparent"
           />
@@ -114,14 +114,14 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({ skill }) => 
           />
           <defs>
             <linearGradient id="skill-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#A78BFA" />
-              <stop offset="100%" stopColor="#7C3AED" />
+              <stop offset="0%" stopColor="#f0716f" />
+              <stop offset="100%" stopColor="#c8202b" />
             </linearGradient>
           </defs>
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
           <motion.span
-            className="text-2xl font-bold bg-linear-to-r from-[#a78bfa] to-[#7c3aed] bg-clip-text text-transparent"
+            className="text-2xl font-bold bg-linear-to-r from-[#f0716f] to-[#c8202b] bg-clip-text text-transparent"
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 1, type: 'spring', stiffness: 200 }}
@@ -135,14 +135,14 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({ skill }) => 
       <div className="text-center">
         <motion.h4
           className="text-[15px] font-semibold tracking-tight"
-          style={{ color: isDark ? '#e8e0ff' : '#2a2140' }}
+          style={{ color: isDark ? '#f5efe9' : '#2b0f0d' }}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
         >
           {skill.name}
         </motion.h4>
-        <p className="text-[12px]" style={{ color: isDark ? 'rgba(232,224,255,0.5)' : '#8a7bb0' }}>
+        <p className="text-[12px]" style={{ color: isDark ? 'rgba(245,239,233,0.5)' : '#7a5850' }}>
           {skill.level}
           {skill.category ? ` • ${skill.category.replace(/-/g, ' ')}` : ''}
         </p>

@@ -119,7 +119,7 @@ const CardSwap: React.FC<CardSwapProps> = ({
                 borderRadius: 3,
                 backgroundColor:
                   index === currentIndex
-                    ? '#7c3aed'
+                    ? '#c8202b'
                     : 'rgba(196, 181, 253, 0.4)',
               }}
             />

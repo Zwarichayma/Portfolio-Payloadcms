@@ -42,8 +42,8 @@ export const Particles: React.FC<ParticlesProps> = ({ count = 20, className = ''
             height: p.size,
             left: `${p.x}%`,
             top: `${p.y}%`,
-            backgroundColor: 'rgba(124,58,237,0.55)',
-            boxShadow: '0 0 6px rgba(124,58,237,0.45)',
+            backgroundColor: 'rgba(200,32,43,0.55)',
+            boxShadow: '0 0 6px rgba(200,32,43,0.45)',
           }}
           animate={{
             y: [0, -40, 0],

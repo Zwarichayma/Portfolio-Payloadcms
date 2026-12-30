@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
+import { JetBrains_Mono, Newsreader } from 'next/font/google'
 import React from 'react'
 
 import { Providers } from '@/providers'
@@ -15,6 +16,18 @@ import { cookies, draftMode } from 'next/headers'
 import './globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
 
+const jetBrainsMono = JetBrains_Mono({
+  display: 'swap',
+  subsets: ['latin'],
+  variable: '--font-jetbrains-mono',
+})
+
+const newsreader = Newsreader({
+  display: 'swap',
+  subsets: ['latin'],
+  variable: '--font-newsreader',
+})
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   await draftMode()
   const cookieStore = await cookies()
@@ -23,7 +36,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html
-      className={cn(GeistSans.variable, GeistMono.variable)}
+      className={cn(
+        GeistSans.variable,
+        GeistMono.variable,
+        jetBrainsMono.variable,
+        newsreader.variable,
+      )}
       data-theme={initialTheme}
       lang="en"
       suppressHydrationWarning

@@ -89,13 +89,13 @@ const DesktopMenuItem: React.FC<{
   const { theme } = useTheme()
   const isDark = theme === 'dark'
 
-  const dropdownBg = isDark ? '#111827' : '#ffffff'
-  const itemHoverBg = isDark ? '#374151' : '#f9fafb'
-  const footerBg = isDark ? '#1f2937' : '#f3f4f6'
-  const footerBorder = isDark ? '#374151' : '#e5e7eb'
-  const itemTextColor = isDark ? '#e5e7eb' : '#191d1e'
+  const dropdownBg = isDark ? '#16161c' : '#ffffff'
+  const itemHoverBg = isDark ? '#2a2a30' : '#fff1eb'
+  const footerBg = isDark ? '#1d1d24' : '#fdeae3'
+  const footerBorder = isDark ? '#2a2a30' : '#f3d5cc'
+  const itemTextColor = isDark ? '#f5efe9' : '#2b0f0d'
   const arrowFilter = isDark ? 'invert(1)' : undefined
-  const dropdownBorder = isDark ? 'rgba(139,92,246,0.25)' : 'rgba(139,92,246,0.15)'
+  const dropdownBorder = isDark ? 'rgba(229,72,77,0.25)' : 'rgba(229,72,77,0.15)'
 
   // Gestion du clic en dehors
   React.useEffect(() => {
@@ -201,23 +201,17 @@ const DesktopMenuItem: React.FC<{
         linkType={(linkType as 'none' | 'reference' | 'custom') || 'none'}
         newTab={false}
         onClick={() => setActiveKey(uniqueMenuKey)}
-        className="group flex flex-row items-center px-24 py-16 gap-7 cursor-pointer h-[2.375rem] relative rounded-lg transition-all duration-200"
+        className="group relative flex cursor-pointer items-center gap-[7px] py-[2px]"
       >
         <span className="relative inline-block">
-          <CustomText
-            as="span"
-            variant="small"
-            font="bricolage"
-            fontWeight="medium"
-            tracking="standard"
-            color="secondary"
-            customColor={itemTextColor}
-            className="whitespace-nowrap dark:text-gray-200"
+          <span
+            className="font-display whitespace-nowrap text-[18px] leading-[1.35] transition-opacity duration-200 group-hover:opacity-70"
+            style={{ color: itemTextColor }}
           >
             {title}
-          </CustomText>
+          </span>
           <span
-            className="absolute left-0 -bottom-1 h-[2px] rounded-full bg-[#7c3aed] transition-all duration-300"
+            className="absolute bottom-0 left-0 h-px bg-[#c8202b] transition-all duration-300"
             style={{ width: isActive ? '100%' : '0%' }}
           />
         </span>
@@ -229,27 +223,21 @@ const DesktopMenuItem: React.FC<{
   return (
     <div
       ref={menuItemRef}
-      className="group flex flex-row items-center px-24 py-16 gap-7 cursor-pointer h-[2.375rem] relative rounded-lg transition-all duration-200"
+      className="group relative flex cursor-pointer items-center gap-[7px] py-[2px]"
       onClick={() => {
         setActiveKey(uniqueMenuKey)
         handleMenuClick()
       }}
     >
       <span className="relative inline-block">
-        <CustomText
-          as="span"
-          variant="small"
-          font="bricolage"
-          fontWeight="medium"
-          tracking="standard"
-          color="secondary"
-          customColor={itemTextColor}
-          className="whitespace-nowrap dark:text-gray-200"
+        <span
+          className="font-display whitespace-nowrap text-[18px] leading-[1.35] transition-opacity duration-200 group-hover:opacity-70"
+          style={{ color: itemTextColor }}
         >
           {title}
-        </CustomText>
+        </span>
         <span
-          className="absolute left-0 -bottom-1 h-[2px] rounded-full bg-[#7c3aed] transition-all duration-300"
+          className="absolute bottom-0 left-0 h-px bg-[#c8202b] transition-all duration-300"
           style={{ width: isActive ? '100%' : '0%' }}
         />
       </span>
@@ -268,7 +256,7 @@ const DesktopMenuItem: React.FC<{
           />
           {isOpen && (
             <div
-              className="absolute left-0 top-[61px] z-50 inline-flex flex-col h-auto overflow-hidden rounded-xl border shadow-[0px_20px_44px_rgba(0,0,0,0.12)] animate-in fade-in-0 slide-in-from-top-1 duration-150"
+              className="absolute right-0 top-full z-50 mt-[10px] inline-flex flex-col h-auto overflow-hidden rounded-xl border shadow-[0px_20px_44px_rgba(0,0,0,0.12)] animate-in fade-in-0 slide-in-from-top-1 duration-150"
               style={{ backgroundColor: dropdownBg, borderColor: dropdownBorder }}
             >
               {/* Section des items avec colonnes dynamiques et bouton optionnel */}
