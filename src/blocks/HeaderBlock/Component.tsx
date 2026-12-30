@@ -8,6 +8,9 @@ import React from 'react'
 import { DesktopNav } from '../../Header/DesktopNav'
 import { MobileMenuButton } from '../../Header/MobileMenuButton'
 import { HeaderIntro, HeaderName } from './HeaderIntro'
+import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { dictionaries } from '@/i18n/dictionary'
+import { getLocale } from '@/i18n/getLocale'
 import { getGlobalHeader } from './getGlobalHeader'
 import { HeaderWrapper } from './HeaderWrapper'
 
@@ -50,7 +53,8 @@ export const HeaderBlock: React.FC<HeaderBlockProps> = async (props) => {
     sections = [],
     status,
   } = props
-  const globalHeader = await getGlobalHeader()
+  const locale = await getLocale()
+  const globalHeader = await getGlobalHeader(locale)
 
   const logoToUse = overrideLogo ? logo : globalHeader?.logo
   const hasLogo =
@@ -137,11 +141,13 @@ export const HeaderBlock: React.FC<HeaderBlockProps> = async (props) => {
             <HeaderIntro location={location} status={status} />
 
             {/* Actions Desktop & Mobile */}
-            <div className="ml-auto flex items-center gap-[32px] lg:col-start-3 lg:ml-0 lg:items-start lg:justify-end lg:group-data-[scrolled=true]/header:items-center">
+            <div className="ms-auto flex items-center gap-[16px] lg:col-start-3 lg:ms-0 lg:gap-[32px] lg:items-start lg:justify-end lg:group-data-[scrolled=true]/header:items-center">
+              <LanguageSwitcher />
+
               {/* Stacked over the hero, on one line once the page scrolls */}
               {hasValidMenus && (
                 <nav
-                  aria-label="Main"
+                  aria-label={dictionaries[locale].mainNav}
                   className="hidden lg:grid lg:grid-flow-col lg:grid-rows-[repeat(5,auto)] lg:gap-x-[32px] lg:group-data-[scrolled=true]/header:flex lg:group-data-[scrolled=true]/header:gap-x-[26px]"
                 >
                   <DesktopNav menus={menusToUse} />

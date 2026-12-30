@@ -6,6 +6,7 @@ import { ArrowRight, MapPin } from 'lucide-react'
 import { Mrs_Saint_Delafield } from 'next/font/google'
 import Image from 'next/image'
 import { Media } from '@/components/Media'
+import { useLocale } from '@/providers/Locale'
 import { useTheme } from '@/providers/Theme'
 import type { DeveloperPortfolioBlock } from '@/payload-types'
 import { SocialIcon } from './components'
@@ -13,7 +14,7 @@ import { ProjectRibbon, type RibbonItem } from './components/ProjectRibbon'
 
 const signature = Mrs_Saint_Delafield({ display: 'swap', subsets: ['latin'], weight: '400' })
 
-const DEFAULT_PORTRAIT = '/portrait-hero.webp'
+const DEFAULT_PORTRAIT = '/portrait-main.webp'
 const PORTRAIT_SIZES = '(max-width: 1023px) 120vw, 900px'
 const PORTRAIT_CLASS = 'object-contain object-bottom'
 const SPRING = { damping: 30, stiffness: 90 }
@@ -39,6 +40,7 @@ export const PortraitHero: React.FC<Props> = ({
   socialLinks,
 }) => {
   const { theme } = useTheme()
+  const { t } = useLocale()
   const isDark = theme === 'dark'
   const sectionRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({
@@ -144,7 +146,7 @@ export const PortraitHero: React.FC<Props> = ({
             className="mb-3 text-xs uppercase tracking-[0.2em]"
             style={{ color: soft, fontFamily: 'var(--font-jetbrains-mono), monospace' }}
           >
-            Hi, I&apos;m {name}
+            {t.greeting} {name}
           </p>
           {title && (
             <h1
@@ -155,7 +157,7 @@ export const PortraitHero: React.FC<Props> = ({
           )}
           <a
             href={ctaUrl || '#contactForm'}
-            className={`font-display group inline-flex items-center gap-4 rounded-full pr-6 text-lg transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4`}
+            className={`font-display group inline-flex items-center gap-4 rounded-full pe-6 text-lg transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4`}
             style={{
               background: isDark ? '#ffffff' : red,
               color: isDark ? '#111111' : '#ffffff',
@@ -163,7 +165,7 @@ export const PortraitHero: React.FC<Props> = ({
             }}
           >
             <span
-              className="flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-1"
+              className="flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
               style={{
                 background: isDark ? '#111111' : '#2b0f0d',
                 border: `1px solid ${isDark ? '#ffffff' : 'transparent'}`,
@@ -172,7 +174,7 @@ export const PortraitHero: React.FC<Props> = ({
             >
               <ArrowRight size={18} />
             </span>
-            {ctaLabel || 'Begin a project'}
+            {ctaLabel || t.beginProject}
           </a>
         </div>
 

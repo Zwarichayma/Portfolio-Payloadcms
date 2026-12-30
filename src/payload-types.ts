@@ -104,14 +104,14 @@ export interface Config {
   db: {
     defaultIDType: string;
   };
-  fallbackLocale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'fr' | 'ar') | ('en' | 'fr' | 'ar')[];
   globals: {
     header: Header;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
   };
-  locale: null;
+  locale: 'en' | 'fr' | 'ar';
   user: User & {
     collection: 'users';
   };

@@ -19,6 +19,7 @@ export const ContactForm: Block = {
     {
       name: 'title',
       type: 'text',
+      localized: true,
       required: true,
       label: 'Section Title',
       defaultValue: 'Get In Touch',
@@ -26,22 +27,26 @@ export const ContactForm: Block = {
     {
       name: 'subtitle',
       type: 'text',
+      localized: true,
       label: 'Subtitle',
     },
     {
       name: 'description',
       type: 'textarea',
+      localized: true,
       label: 'Description',
     },
     {
       name: 'successMessage',
       type: 'text',
+      localized: true,
       label: 'Success Message',
       defaultValue: 'Thank you! Your message has been sent successfully.',
     },
     {
       name: 'buttonText',
       type: 'text',
+      localized: true,
       label: 'Submit Button Text',
       defaultValue: 'Send Message',
     },
@@ -63,6 +68,7 @@ export const ContactForm: Block = {
         {
           name: 'label',
           type: 'text',
+          localized: true,
           required: true,
           label: 'Libellé',
         },

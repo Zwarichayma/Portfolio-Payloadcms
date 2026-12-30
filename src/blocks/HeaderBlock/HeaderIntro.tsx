@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { MapPin } from 'lucide-react'
+import { useLocale } from '@/providers/Locale'
 import { usePalette } from '@/components/custom/usePalette'
 
 /** Name shown in place of the logo; goes back to the top of the page. */
@@ -10,6 +11,7 @@ export const HeaderName: React.FC<{ name: string }> = ({ name }) => {
 
   return (
     <a
+      dir="auto"
       href="#"
       className="font-display truncate text-[26px] leading-none tracking-[-0.03em] lg:text-[32px]"
       style={{ color: ink }}
@@ -28,6 +30,7 @@ interface HeaderIntroProps {
 /** Status and location, separated by a thin line. Always takes the middle column. */
 export const HeaderIntro: React.FC<HeaderIntroProps> = ({ location, status }) => {
   const { accent, ink, line, soft } = usePalette()
+  const { t } = useLocale()
 
   return (
     <div
@@ -42,7 +45,7 @@ export const HeaderIntro: React.FC<HeaderIntroProps> = ({ location, status }) =>
           />
           <span>
             <span className="block" style={{ color: soft }}>
-              Currently
+              {t.currently}
             </span>
             {status}
           </span>
@@ -54,7 +57,7 @@ export const HeaderIntro: React.FC<HeaderIntroProps> = ({ location, status }) =>
           <MapPin className="mt-[4px] shrink-0" size={16} style={{ color: accent }} />
           <span>
             <span className="block" style={{ color: soft }}>
-              Lives in
+              {t.livesIn}
             </span>
             {location}
           </span>

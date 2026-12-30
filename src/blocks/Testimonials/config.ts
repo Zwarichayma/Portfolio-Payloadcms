@@ -19,6 +19,7 @@ export const Testimonials: Block = {
     {
       name: 'title',
       type: 'text',
+      localized: true,
       required: true,
       label: 'Section Title',
       defaultValue: 'Testimonials',
@@ -26,11 +27,13 @@ export const Testimonials: Block = {
     {
       name: 'subtitle',
       type: 'text',
+      localized: true,
       label: 'Subtitle',
     },
     {
       name: 'description',
       type: 'textarea',
+      localized: true,
       label: 'Description',
     },
     {
@@ -43,6 +46,7 @@ export const Testimonials: Block = {
         {
           name: 'quote',
           type: 'textarea',
+          localized: true,
           required: true,
           label: 'Testimonial Quote',
         },
@@ -55,11 +59,13 @@ export const Testimonials: Block = {
         {
           name: 'authorTitle',
           type: 'text',
+          localized: true,
           label: 'Author Title / Role',
         },
         {
           name: 'authorOrganization',
           type: 'text',
+          localized: true,
           label: 'Organization',
         },
         {

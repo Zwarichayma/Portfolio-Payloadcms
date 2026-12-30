@@ -15,6 +15,7 @@ export const menuField: MenuFieldType = ({ overrides = {} } = {}) => {
       {
         name: 'title',
         type: 'text',
+        localized: true,
         label: 'Menu Title',
         required: true,
       },
@@ -74,6 +75,7 @@ export const menuField: MenuFieldType = ({ overrides = {} } = {}) => {
           {
             name: 'label',
             type: 'text',
+            localized: true,
             label: 'Label',
             required: true,
           },
@@ -165,6 +167,7 @@ export const menuField: MenuFieldType = ({ overrides = {} } = {}) => {
           {
             name: 'label',
             type: 'text',
+            localized: true,
             label: 'Label',
           },
           {

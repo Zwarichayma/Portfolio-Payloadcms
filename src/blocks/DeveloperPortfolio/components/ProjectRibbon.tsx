@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import { Media } from '@/components/Media'
+import { onBrokenImage } from '@/utilities/onBrokenImage'
 import type { Media as MediaType } from '@/payload-types'
 
 export interface RibbonItem {
@@ -30,11 +31,14 @@ export const ProjectRibbon: React.FC<{ items: RibbonItem[] }> = ({ items }) => {
   // An image that fails to load is replaced by its project's title.
   const [failed, setFailed] = useState<number[]>([])
 
+  const markFailed = (index: number) =>
+    setFailed((list) => (list.includes(index) ? list : [...list, index]))
+
   // Without any project yet, plain coloured panels keep the composition.
   const source: RibbonItem[] = items.length > 0 ? items : PANEL_BACKGROUNDS.map(() => ({}))
 
   return (
-    <div aria-hidden="true" className="project-ribbon">
+    <div aria-hidden="true" className="project-ribbon" dir="ltr">
       <div className="project-ribbon__ring">
         {Array.from({ length: PANEL_COUNT }, (_, i) => {
           const index = i % source.length
@@ -45,9 +49,8 @@ export const ProjectRibbon: React.FC<{ items: RibbonItem[] }> = ({ items }) => {
             <div
               key={i}
               className="project-ribbon__panel"
-              onErrorCapture={() =>
-                setFailed((list) => (list.includes(index) ? list : [...list, index]))
-              }
+              ref={onBrokenImage(() => markFailed(index))}
+              onErrorCapture={() => markFailed(index)}
               style={{ '--angle': `${i * STEP}deg` } as React.CSSProperties}
             >
               {image && typeof image === 'object' && !failed.includes(index) ? (

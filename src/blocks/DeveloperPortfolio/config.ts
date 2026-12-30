@@ -24,17 +24,20 @@ export const DeveloperPortfolio: Block = {
     {
       name: 'name',
       type: 'text',
+      localized: true,
       required: true,
       label: 'Developer Name',
     },
     {
       name: 'title',
       type: 'text',
+      localized: true,
       label: 'Job Title',
     },
     {
       name: 'description',
       type: 'textarea',
+      localized: true,
       label: 'Description',
     },
     {
@@ -61,6 +64,7 @@ export const DeveloperPortfolio: Block = {
     {
       name: 'ctaLabel',
       type: 'text',
+      localized: true,
       label: 'Texte du bouton',
       defaultValue: 'Begin a project',
       admin: { description: 'Style Portrait.' },
@@ -105,6 +109,7 @@ export const DeveloperPortfolio: Block = {
     {
       name: 'statusBadge',
       type: 'text',
+      localized: true,
       label: 'Status Badge',
       admin: {
         description: 'Badge affiché au-dessus du nom (ex: "Disponible — Open to work")',
@@ -113,6 +118,7 @@ export const DeveloperPortfolio: Block = {
     {
       name: 'location',
       type: 'text',
+      localized: true,
       label: 'Location',
     },
     {
@@ -201,6 +207,7 @@ export const DeveloperPortfolio: Block = {
         {
           name: 'label',
           type: 'text',
+          localized: true,
           required: true,
           label: 'Libellé',
         },

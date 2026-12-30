@@ -13,12 +13,14 @@ export const SimpleFooter: Block = {
     {
       name: 'title',
       type: 'text',
+      localized: true,
       label: 'Title',
       defaultValue: 'Zwarichayma',
     },
     {
       name: 'tagline',
       type: 'textarea',
+      localized: true,
       label: 'Tagline',
       defaultValue: 'Building fast, accessible and delightful web experiences.',
     },
@@ -58,6 +60,7 @@ export const SimpleFooter: Block = {
         {
           name: 'label',
           type: 'text',
+          localized: true,
           label: 'Label',
           required: true,
         },
@@ -72,6 +75,7 @@ export const SimpleFooter: Block = {
     {
       name: 'copyright',
       type: 'text',
+      localized: true,
       label: 'Copyright',
       defaultValue: '© 2026 Chayma Zouari · Full-Stack Developer · Mahdia, Tunisia',
     },

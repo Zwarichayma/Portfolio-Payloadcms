@@ -63,6 +63,7 @@ export const Header: GlobalConfig = {
         {
           name: 'label',
           type: 'text',
+          localized: true,
           label: 'Label du bouton',
         },
         link({

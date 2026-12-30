@@ -19,6 +19,7 @@ export const Formation: Block = {
     {
       name: 'title',
       type: 'text',
+      localized: true,
       required: true,
       label: 'Section Title',
       defaultValue: 'Formation',
@@ -26,11 +27,13 @@ export const Formation: Block = {
     {
       name: 'subtitle',
       type: 'text',
+      localized: true,
       label: 'Subtitle',
     },
     {
       name: 'description',
       type: 'textarea',
+      localized: true,
       label: 'Description',
     },
     {
@@ -43,17 +46,20 @@ export const Formation: Block = {
         {
           name: 'title',
           type: 'text',
+          localized: true,
           required: true,
           label: 'Titre',
         },
         {
           name: 'organization',
           type: 'text',
+          localized: true,
           label: 'Organisation / École',
         },
         {
           name: 'date',
           type: 'text',
+          localized: true,
           label: 'Date',
         },
         {

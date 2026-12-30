@@ -6,6 +6,8 @@ import { getPayload } from 'payload'
 import { draftMode } from 'next/headers'
 import React, { cache } from 'react'
 
+import { defaultLocale } from '@/i18n/config'
+import { getLocale } from '@/i18n/getLocale'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
@@ -90,6 +92,8 @@ const queryPageBySlug = cache(async ({ slug }: { slug: string }) => {
   const result = await payload.find({
     collection: 'pages',
     draft,
+    fallbackLocale: defaultLocale,
+    locale: await getLocale(),
     limit: 1,
     pagination: false,
     overrideAccess: draft,

@@ -9,30 +9,12 @@ import { Particles } from '@/components/custom/Particles'
 import { SectionBackdrop } from '@/components/custom/SectionBackdrop'
 import { SectionHeading } from '@/components/custom/SectionHeading'
 import { TiltCard } from '@/components/custom/TiltCard'
+import { onBrokenImage } from '@/utilities/onBrokenImage'
+import { useLocale } from '@/providers/Locale'
 import { rowNumber, usePalette } from '@/components/custom/usePalette'
 import { reveal3DVariants } from '@/components/custom/Reveal3D'
 
 type Project = NonNullable<ProjectsBlockType['projects']>[0]
-
-const CATEGORY_LABELS: Record<string, string> = {
-  website: 'Web Site',
-  webapp: 'Web App',
-  plugin: 'Plugin',
-  production: 'Production',
-  mobile: 'Mobile App',
-  api: 'API',
-  cli: 'CLI Tool',
-  library: 'Library',
-  'design-system': 'Design System',
-  'open-source': 'Open Source',
-  other: 'Other',
-}
-
-const formatCategory = (category?: string | null): string =>
-  category
-    ? CATEGORY_LABELS[category] ||
-      category.replace(/-/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase())
-    : ''
 
 const getDisplayUrl = (url?: string | null): string => {
   if (!url) return ''
@@ -79,6 +61,7 @@ const ProjectCover: React.FC<ProjectProps & { className: string; sizes: string }
   return (
     <div
       className={`relative overflow-hidden ${className}`}
+      ref={onBrokenImage(() => setFailed(true))}
       onErrorCapture={() => setFailed(true)}
       style={{
         background: isDark
@@ -97,7 +80,7 @@ const ProjectCover: React.FC<ProjectProps & { className: string; sizes: string }
       ) : (
         <span
           aria-hidden="true"
-          className="font-display absolute bottom-[-0.12em] right-[0.08em] select-none text-[clamp(140px,22vw,340px)] leading-[0.8] tracking-[-0.06em] text-white/20"
+          className="font-display absolute bottom-[-0.12em] end-[0.08em] select-none text-[clamp(140px,22vw,340px)] leading-[0.8] tracking-[-0.06em] text-white/20"
         >
           {String(index + 1).padStart(2, '0')}
         </span>
@@ -108,6 +91,7 @@ const ProjectCover: React.FC<ProjectProps & { className: string; sizes: string }
 
 const ProjectMeta: React.FC<{ project: Project }> = ({ project }) => {
   const { accent, soft } = usePalette()
+  const { t } = useLocale()
   const displayUrl = getDisplayUrl(project.links?.liveUrl)
 
   return (
@@ -115,10 +99,10 @@ const ProjectMeta: React.FC<{ project: Project }> = ({ project }) => {
       className="flex min-w-0 flex-wrap gap-x-[16px] gap-y-[4px] text-xs uppercase tracking-[0.14em]"
       style={{ color: soft, fontFamily: 'var(--font-jetbrains-mono), monospace' }}
     >
-      <span>{formatCategory(project.category) || 'Project'}</span>
+      <span>{t.projectCategories[project.category || ''] || t.project}</span>
       {displayUrl && (
         <span className="max-w-full truncate normal-case tracking-normal" style={{ color: accent }}>
-          {displayUrl}
+          <bdi>{displayUrl}</bdi>
         </span>
       )}
     </p>
@@ -150,9 +134,10 @@ const ProjectTechs: React.FC<{ project: Project }> = ({ project }) => {
 
 const ProjectLinks: React.FC<{ project: Project }> = ({ project }) => {
   const { accent, ink } = usePalette()
+  const { t } = useLocale()
   const links = [
-    { href: project.links?.liveUrl, label: 'View project' },
-    { href: project.links?.githubUrl, label: 'Source code' },
+    { href: project.links?.liveUrl, label: t.viewProject },
+    { href: project.links?.githubUrl, label: t.sourceCode },
   ].filter((link) => link.href)
   if (links.length === 0) return null
 
@@ -169,7 +154,7 @@ const ProjectLinks: React.FC<{ project: Project }> = ({ project }) => {
           style={{ borderBottom: `1px solid ${accent}`, color: ink }}
         >
           {label}
-          <ArrowUpRight size={16} style={{ color: accent }} />
+          <ArrowUpRight className="rtl:-scale-x-100" size={16} style={{ color: accent }} />
         </a>
       ))}
     </div>
@@ -290,6 +275,7 @@ const ProjectsBlockComponent: React.FC<Props> = ({
   disableInnerContainer: _disableInnerContainer,
 }) => {
   const { accent, ink, page, soft } = usePalette()
+  const { t } = useLocale()
   const sectionRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] })
   const sectionY = useTransform(scrollYProgress, [0, 1], ['6%', '-6%'])
@@ -389,7 +375,7 @@ const ProjectsBlockComponent: React.FC<Props> = ({
                   color: activeFilter === category ? ink : soft,
                 }}
               >
-                {category === 'all' ? 'All' : formatCategory(category)}
+                {category === 'all' ? t.all : t.projectCategories[category] || category}
               </button>
             ))}
           </motion.div>

@@ -10,6 +10,7 @@ export const Skills: Block = {
     {
       name: 'title',
       type: 'text',
+      localized: true,
       required: true,
       label: 'Section Title',
       defaultValue: 'Technical Skills',
@@ -26,11 +27,13 @@ export const Skills: Block = {
     {
       name: 'subtitle',
       type: 'text',
+      localized: true,
       label: 'Subtitle',
     },
     {
       name: 'description',
       type: 'textarea',
+      localized: true,
       label: 'Description',
     },
     {
@@ -103,6 +106,7 @@ export const Skills: Block = {
         {
           name: 'categoryOther',
           type: 'text',
+          localized: true,
           label: 'Nom de la catégorie (si Other)',
           admin: {
             condition: (_, siblingData) => siblingData?.category === 'other',

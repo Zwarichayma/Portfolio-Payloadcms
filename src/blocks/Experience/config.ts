@@ -10,6 +10,7 @@ export const Experience: Block = {
     {
       name: 'title',
       type: 'text',
+      localized: true,
       required: true,
       label: 'Section Title',
       defaultValue: 'Experience',
@@ -25,11 +26,13 @@ export const Experience: Block = {
     {
       name: 'subtitle',
       type: 'text',
+      localized: true,
       label: 'Subtitle',
     },
     {
       name: 'description',
       type: 'textarea',
+      localized: true,
       label: 'Description',
     },
     {
@@ -56,23 +59,27 @@ export const Experience: Block = {
         {
           name: 'title',
           type: 'text',
+          localized: true,
           required: true,
           label: 'Title / Degree',
         },
         {
           name: 'organization',
           type: 'text',
+          localized: true,
           required: true,
           label: 'Organization / Company',
         },
         {
           name: 'location',
           type: 'text',
+          localized: true,
           label: 'Location',
         },
         {
           name: 'description',
           type: 'textarea',
+          localized: true,
           label: 'Description',
         },
         {
@@ -83,6 +90,7 @@ export const Experience: Block = {
             {
               name: 'text',
               type: 'text',
+              localized: true,
               required: true,
               label: 'Highlight',
             },

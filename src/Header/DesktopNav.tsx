@@ -211,7 +211,7 @@ const DesktopMenuItem: React.FC<{
             {title}
           </span>
           <span
-            className="absolute bottom-0 left-0 h-px bg-[#c8202b] transition-all duration-300"
+            className="absolute bottom-0 start-0 h-px bg-[#c8202b] transition-all duration-300"
             style={{ width: isActive ? '100%' : '0%' }}
           />
         </span>
@@ -237,7 +237,7 @@ const DesktopMenuItem: React.FC<{
           {title}
         </span>
         <span
-          className="absolute bottom-0 left-0 h-px bg-[#c8202b] transition-all duration-300"
+          className="absolute bottom-0 start-0 h-px bg-[#c8202b] transition-all duration-300"
           style={{ width: isActive ? '100%' : '0%' }}
         />
       </span>
@@ -256,7 +256,7 @@ const DesktopMenuItem: React.FC<{
           />
           {isOpen && (
             <div
-              className="absolute right-0 top-full z-50 mt-[10px] inline-flex flex-col h-auto overflow-hidden rounded-xl border shadow-[0px_20px_44px_rgba(0,0,0,0.12)] animate-in fade-in-0 slide-in-from-top-1 duration-150"
+              className="absolute end-0 top-full z-50 mt-[10px] inline-flex flex-col h-auto overflow-hidden rounded-xl border shadow-[0px_20px_44px_rgba(0,0,0,0.12)] animate-in fade-in-0 slide-in-from-top-1 duration-150"
               style={{ backgroundColor: dropdownBg, borderColor: dropdownBorder }}
             >
               {/* Section des items avec colonnes dynamiques et bouton optionnel */}

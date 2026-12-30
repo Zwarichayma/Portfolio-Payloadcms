@@ -26,7 +26,7 @@ export const SectionLabel: React.FC<SectionLabelProps> = ({ code, className }) =
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.5 }}
     >
-      {code}
+      <bdi dir="ltr">{code}</bdi>
     </motion.span>
   )
 }

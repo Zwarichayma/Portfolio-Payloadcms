@@ -2,20 +2,11 @@
 
 import React from 'react'
 import { motion } from 'framer-motion'
+import { useLocale } from '@/providers/Locale'
 import { rowNumber, usePalette } from '@/components/custom/usePalette'
 import type { SkillsBlock } from '@/payload-types'
 
 type Skill = NonNullable<SkillsBlock['skills']>[0]
-
-const CATEGORY_LABELS: Record<string, string> = {
-  languages: 'Languages',
-  frameworks: 'Frameworks',
-  databases: 'Databases',
-  devops: 'DevOps / Tools',
-  other: 'Other',
-}
-
-const getCategoryLabel = (category: string) => CATEGORY_LABELS[category] || category
 
 export const SkillCategoryCard: React.FC<{
   category: string
@@ -23,7 +14,8 @@ export const SkillCategoryCard: React.FC<{
   index: number
 }> = ({ category, skills, index }) => {
   const { accent, ink, line, soft } = usePalette()
-  const label = getCategoryLabel(category)
+  const { t } = useLocale()
+  const label = t.skillCategories[category] || category
 
   return (
     <motion.div
@@ -67,7 +59,7 @@ export const SkillCategoryCard: React.FC<{
                 </div>
                 <div className="relative h-px w-full" style={{ background: line }}>
                   <motion.div
-                    className="absolute left-0 top-[-1px] h-[3px]"
+                    className="absolute start-0 top-[-1px] h-[3px]"
                     style={{ background: accent }}
                     initial={{ width: 0 }}
                     whileInView={{ width: `${pct}%` }}

@@ -12,6 +12,7 @@ import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
 import { Header } from './Header/config'
 import { plugins } from './plugins'
+import { defaultLocale } from './i18n/config'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
 
@@ -65,6 +66,16 @@ export default buildConfig({
   collections: [Pages, Posts, Media, Categories, Users, Contacts],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header],
+  // The public site picks the language from a cookie, see src/i18n
+  localization: {
+    defaultLocale,
+    fallback: true,
+    locales: [
+      { code: 'en', label: 'English' },
+      { code: 'fr', label: 'Français' },
+      { code: 'ar', label: 'العربية', rtl: true },
+    ],
+  },
   plugins,
   secret: process.env.PAYLOAD_SECRET,
   sharp,

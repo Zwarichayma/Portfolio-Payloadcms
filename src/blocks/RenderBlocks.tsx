@@ -11,6 +11,8 @@ import { ExperienceBlock } from '@/blocks/Experience/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { FormationBlock } from '@/blocks/Formation/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
+import { dictionaries, translateBlockDefaults } from '@/i18n/dictionary'
+import { getLocale } from '@/i18n/getLocale'
 import { HeaderBlock } from './HeaderBlock/Component'
 import { ProjectsBlock } from '@/blocks/Projects/Component'
 import { SimpleFooterBlock } from '@/blocks/SimpleFooter/Component'
@@ -37,19 +39,23 @@ const blockComponents = {
 }
 
 /** Header links used when the CMS menus have nothing to open. */
-const SECTION_LINKS: Partial<Record<Page['layout'][0]['blockType'], string>> = {
-  contactForm: 'Contact',
-  experience: 'Experience',
-  formation: 'Education',
-  projects: 'Works',
-  skills: 'Skills',
-  testimonials: 'Testimonials',
+const SECTION_LINKS: Partial<
+  Record<Page['layout'][0]['blockType'], keyof typeof dictionaries.en.sectionLinks>
+> = {
+  contactForm: 'contact',
+  experience: 'experience',
+  formation: 'education',
+  projects: 'works',
+  skills: 'skills',
+  testimonials: 'testimonials',
 }
 
 export const RenderBlocks: React.FC<{
   blocks: Page['layout'][0][]
-}> = (props) => {
-  const { blocks } = props
+}> = async (props) => {
+  const locale = await getLocale()
+  const { sectionLinks } = dictionaries[locale]
+  const blocks = props.blocks?.map((block) => translateBlockDefaults(block, locale))
 
   const hasBlocks = blocks && Array.isArray(blocks) && blocks.length > 0
 
@@ -70,8 +76,8 @@ export const RenderBlocks: React.FC<{
       location: hero?.location,
       name: hero?.name,
       sections: blocks.flatMap(({ anchorId, blockType }) => {
-        const label = SECTION_LINKS[blockType]
-        return label && anchorId ? [{ href: `#${anchorId}`, label }] : []
+        const key = SECTION_LINKS[blockType]
+        return key && anchorId ? [{ href: `#${anchorId}`, label: sectionLinks[key] }] : []
       }),
       status: hero?.statusBadge,
     }

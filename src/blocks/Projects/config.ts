@@ -10,6 +10,7 @@ export const Projects: Block = {
     {
       name: 'title',
       type: 'text',
+      localized: true,
       required: true,
       label: 'Section Title',
       defaultValue: 'My Projects',
@@ -25,11 +26,13 @@ export const Projects: Block = {
     {
       name: 'subtitle',
       type: 'text',
+      localized: true,
       label: 'Subtitle',
     },
     {
       name: 'description',
       type: 'textarea',
+      localized: true,
       label: 'Description',
     },
     {
@@ -42,6 +45,7 @@ export const Projects: Block = {
         {
           name: 'title',
           type: 'text',
+          localized: true,
           required: true,
           label: 'Project Title',
         },
@@ -56,6 +60,7 @@ export const Projects: Block = {
         {
           name: 'description',
           type: 'textarea',
+          localized: true,
           required: true,
           label: 'Description',
         },
@@ -84,6 +89,7 @@ export const Projects: Block = {
             {
               name: 'alt',
               type: 'text',
+              localized: true,
               label: 'Alt Text',
             },
           ],

@@ -3,9 +3,11 @@ import type { Metadata } from 'next'
 import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
-import { JetBrains_Mono, Newsreader } from 'next/font/google'
+import { Amiri, IBM_Plex_Sans_Arabic, JetBrains_Mono, Newsreader } from 'next/font/google'
 import React from 'react'
 
+import { getDirection } from '@/i18n/config'
+import { getLocale } from '@/i18n/getLocale'
 import { Providers } from '@/providers'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { InitTheme } from '@/providers/Theme/InitTheme'
@@ -28,11 +30,30 @@ const newsreader = Newsreader({
   variable: '--font-newsreader',
 })
 
+// Applied to the Arabic version only, see globals.css
+const arabicDisplay = Amiri({
+  display: 'swap',
+  preload: false,
+  subsets: ['arabic'],
+  variable: '--font-arabic-display',
+  weight: '400',
+})
+
+const arabicSans = IBM_Plex_Sans_Arabic({
+  display: 'swap',
+  preload: false,
+  subsets: ['arabic'],
+  variable: '--font-arabic-sans',
+  weight: ['400', '500', '600'],
+})
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   await draftMode()
   const cookieStore = await cookies()
   const cookieTheme = cookieStore.get(themeCookieKey)?.value
   const initialTheme = themeIsValid(cookieTheme) ? cookieTheme : defaultTheme
+
+  const locale = await getLocale()
 
   return (
     <html
@@ -41,18 +62,21 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         GeistMono.variable,
         jetBrainsMono.variable,
         newsreader.variable,
+        arabicDisplay.variable,
+        arabicSans.variable,
       )}
       data-theme={initialTheme}
-      lang="en"
+      dir={getDirection(locale)}
+      lang={locale}
       suppressHydrationWarning
     >
       <head>
         <InitTheme />
-        <link href="/favicon.ico" rel="icon" sizes="32x32" />
-        <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+        <link href="/favicon.ico?v=2" rel="icon" sizes="32x32" />
+        <link href="/favicon.svg?v=2" rel="icon" type="image/svg+xml" />
       </head>
       <body>
-        <Providers initialTheme={initialTheme}>
+        <Providers initialTheme={initialTheme} locale={locale}>
           {children}
 
           {/* Floating dark mode toggle (sticky bottom) */}

@@ -19,11 +19,13 @@ export const Stats: Block = {
     {
       name: 'title',
       type: 'text',
+      localized: true,
       label: 'Section Title',
     },
     {
       name: 'subtitle',
       type: 'text',
+      localized: true,
       label: 'Subtitle',
     },
     {
@@ -43,6 +45,7 @@ export const Stats: Block = {
         {
           name: 'label',
           type: 'text',
+          localized: true,
           required: true,
           label: 'Libellé',
         },

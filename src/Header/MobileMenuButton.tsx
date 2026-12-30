@@ -3,6 +3,7 @@
 import { MobileMenuContent } from '@/blocks/HeaderBlock/MobileMenuContent'
 import type { Header as HeaderType } from '@/payload-types'
 import { cn } from '@/utilities/ui'
+import { useLocale } from '@/providers/Locale'
 import { useTheme } from '@/providers/Theme'
 import React, { useEffect, useState } from 'react'
 
@@ -12,6 +13,7 @@ export const MobileMenuButton: React.FC<{
 }> = ({ menus, ctaButton }) => {
   const [isOpen, setIsOpen] = useState(false)
   const { theme } = useTheme()
+  const { t } = useLocale()
 
   // Get theme-aware styles
   const getStyles = () => ({
@@ -40,7 +42,7 @@ export const MobileMenuButton: React.FC<{
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="flex flex-col justify-center items-center w-8 h-8 space-y-1 z-50"
-        aria-label="Toggle menu"
+        aria-label={t.toggleMenu}
       >
         <span
           className={cn(

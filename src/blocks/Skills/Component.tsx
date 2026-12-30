@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { SkillsBlock as SkillsBlockType } from '@/payload-types'
 import { Media } from '@/components/Media'
+import { useLocale } from '@/providers/Locale'
 import { useTheme } from '@/providers/Theme'
 import { SkillCard } from './components/SkillCard'
 import { SkillCategoryCard } from './components/SkillCategoryCard'
@@ -31,6 +32,7 @@ const SkillsBlockComponent: React.FC<Props> = ({
   disableInnerContainer: _disableInnerContainer,
 }) => {
   const { theme } = useTheme()
+  const { t } = useLocale()
   const isDark = theme === 'dark'
   const carouselRef = useRef<HTMLDivElement>(null)
 
@@ -230,7 +232,7 @@ const SkillsBlockComponent: React.FC<Props> = ({
             <button
               type="button"
               onClick={() => scrollCarousel('left')}
-              aria-label="Précédent"
+              aria-label={t.previous}
               className="absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border transition-colors duration-200 hover:border-[#c8202b]"
               style={{
                 background: isDark ? 'rgba(22,22,28,0.85)' : 'rgba(255,255,255,0.9)',
@@ -244,7 +246,7 @@ const SkillsBlockComponent: React.FC<Props> = ({
             <button
               type="button"
               onClick={() => scrollCarousel('right')}
-              aria-label="Suivant"
+              aria-label={t.next}
               className="absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border transition-colors duration-200 hover:border-[#c8202b]"
               style={{
                 background: isDark ? 'rgba(22,22,28,0.85)' : 'rgba(255,255,255,0.9)',

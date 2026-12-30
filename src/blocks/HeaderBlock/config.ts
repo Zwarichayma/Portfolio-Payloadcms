@@ -139,6 +139,7 @@ export const HeaderBlock: Block = {
         {
           name: 'label',
           type: 'text',
+          localized: true,
           label: 'Label du bouton',
         },
         link({

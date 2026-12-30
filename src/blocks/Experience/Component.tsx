@@ -5,6 +5,8 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { Building2, MapPin, Plus } from 'lucide-react'
 import type { ExperienceBlock as ExperienceBlockType } from '@/payload-types'
 import { Media } from '@/components/Media'
+import { useLocale } from '@/providers/Locale'
+import { dateLocales } from '@/i18n/config'
 import { rowNumber, usePalette } from '@/components/custom/usePalette'
 import { Particles } from '@/components/custom/Particles'
 import { SectionBackdrop } from '@/components/custom/SectionBackdrop'
@@ -29,6 +31,7 @@ const ExperienceBlockComponent: React.FC<Props> = ({
   backgroundImage,
 }) => {
   const { page } = usePalette()
+  const { locale } = useLocale()
   const sectionRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] })
   const sectionY = useTransform(scrollYProgress, [0, 1], ['6%', '-6%'])
@@ -42,7 +45,7 @@ const ExperienceBlockComponent: React.FC<Props> = ({
 
   const formatDate = (date: string) => {
     const d = new Date(date)
-    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })
+    return d.toLocaleDateString(dateLocales[locale], { year: 'numeric', month: 'short' })
   }
 
   return (
@@ -99,8 +102,9 @@ const ExperienceRow: React.FC<{
 }> = ({ exp, formatDate, index, isOpen, onToggle }) => {
   const { accent, ink, line, soft } = usePalette()
   const panelId = useId()
+  const { t } = useLocale()
   const period = `${formatDate(exp.startDate)} — ${
-    exp.current || !exp.endDate ? 'Present' : formatDate(exp.endDate)
+    exp.current || !exp.endDate ? t.present : formatDate(exp.endDate)
   }`
   const mono = { fontFamily: 'var(--font-jetbrains-mono), monospace' }
 
@@ -113,7 +117,7 @@ const ExperienceRow: React.FC<{
             aria-controls={panelId}
             aria-expanded={isOpen}
             onClick={onToggle}
-            className="group grid w-full cursor-pointer grid-cols-[1fr_auto] items-start gap-x-[24px] gap-y-[12px] py-[32px] text-left lg:grid-cols-[180px_1fr_auto_auto] lg:gap-x-[32px] lg:py-[44px]"
+            className="group grid w-full cursor-pointer grid-cols-[1fr_auto] items-start gap-x-[24px] gap-y-[12px] py-[32px] text-start lg:grid-cols-[180px_1fr_auto_auto] lg:gap-x-[32px] lg:py-[44px]"
           >
             <span
               className="font-display col-span-2 text-[56px] leading-[0.9] tracking-[-0.05em] lg:col-span-1 lg:text-[84px]"
@@ -123,7 +127,7 @@ const ExperienceRow: React.FC<{
             </span>
             <span className="min-w-0 break-words">
               <span
-                className="font-display block text-[30px] leading-[1.08] tracking-[-0.03em] transition-transform duration-300 group-hover:translate-x-[6px] lg:text-[44px]"
+                className="font-display block text-[30px] leading-[1.08] tracking-[-0.03em] transition-transform duration-300 group-hover:translate-x-[6px] rtl:group-hover:-translate-x-[6px] lg:text-[44px]"
                 style={{ color: ink }}
               >
                 {exp.title}
@@ -150,7 +154,7 @@ const ExperienceRow: React.FC<{
               </span>
             </span>
             <span
-              className="hidden pt-[10px] text-right text-sm lg:block"
+              className="hidden pt-[10px] text-end text-sm lg:block"
               style={{ ...mono, color: soft }}
             >
               {period}
@@ -158,7 +162,7 @@ const ExperienceRow: React.FC<{
                 className="mt-[8px] block text-xs uppercase tracking-[0.16em]"
                 style={{ color: accent }}
               >
-                {exp.type || 'work'}
+                {t.experienceTypes[exp.type || 'work'] || exp.type}
               </span>
             </span>
             <span
@@ -185,7 +189,7 @@ const ExperienceRow: React.FC<{
               transition={{ duration: 0.4, ease: easePro }}
             >
               <div
-                className="max-w-[820px] pb-[40px] text-[17px] leading-[1.65] lg:ml-[212px] lg:pb-[56px]"
+                className="max-w-[820px] pb-[40px] text-[17px] leading-[1.65] lg:ms-[212px] lg:pb-[56px]"
                 style={{ color: soft }}
               >
                 {exp.description && <p className="mb-[20px]">{exp.description}</p>}

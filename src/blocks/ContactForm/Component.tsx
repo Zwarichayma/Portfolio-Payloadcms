@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import type { ContactFormBlock as ContactFormBlockType } from '@/payload-types'
 import { Media } from '@/components/Media'
+import { useLocale } from '@/providers/Locale'
 import { usePalette } from '@/components/custom/usePalette'
 import { Particles } from '@/components/custom/Particles'
 import { SectionBackdrop } from '@/components/custom/SectionBackdrop'
@@ -37,6 +38,7 @@ const ContactFormBlockComponent: React.FC<Props> = ({
   disableInnerContainer: _disableInnerContainer,
 }) => {
   const { accent, ink, isDark, line, page, soft } = usePalette()
+  const { t } = useLocale()
   const sectionRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] })
   const sectionY = useTransform(scrollYProgress, [0, 1], ['6%', '-6%'])
@@ -145,8 +147,12 @@ const ContactFormBlockComponent: React.FC<Props> = ({
                       className="font-display flex items-center justify-between gap-[16px] py-[16px] text-[22px] tracking-[-0.02em] transition-opacity duration-200 hover:opacity-70 md:text-[28px]"
                       style={{ color: ink }}
                     >
-                      <span className="min-w-0 break-words">{link.label}</span>
-                      <ArrowUpRight className="shrink-0" size={20} style={{ color: accent }} />
+                      <bdi className="min-w-0 break-words">{link.label}</bdi>
+                      <ArrowUpRight
+                        className="shrink-0 rtl:-scale-x-100"
+                        size={20}
+                        style={{ color: accent }}
+                      />
                     </a>
                   </li>
                 ))}
@@ -193,7 +199,7 @@ const ContactFormBlockComponent: React.FC<Props> = ({
             ) : (
               <form onSubmit={handleSubmit} className="space-y-[28px]">
                 <label className="block text-sm" style={{ color: soft }}>
-                  Your Name
+                  {t.yourName}
                   <input
                     type="text"
                     name="name"
@@ -204,7 +210,7 @@ const ContactFormBlockComponent: React.FC<Props> = ({
                   />
                 </label>
                 <label className="block text-sm" style={{ color: soft }}>
-                  Your Email
+                  {t.yourEmail}
                   <input
                     type="email"
                     name="email"
@@ -215,7 +221,7 @@ const ContactFormBlockComponent: React.FC<Props> = ({
                   />
                 </label>
                 <label className="block text-sm" style={{ color: soft }}>
-                  Subject
+                  {t.yourSubject}
                   <input
                     type="text"
                     name="subject"
@@ -226,7 +232,7 @@ const ContactFormBlockComponent: React.FC<Props> = ({
                   />
                 </label>
                 <label className="block text-sm" style={{ color: soft }}>
-                  Your Message
+                  {t.yourMessage}
                   <textarea
                     name="message"
                     value={formData.message}
@@ -239,14 +245,14 @@ const ContactFormBlockComponent: React.FC<Props> = ({
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="font-display group inline-flex items-center gap-[16px] rounded-full pr-[26px] text-[19px] transition-transform duration-300 hover:-translate-y-[2px] disabled:opacity-50"
+                  className="font-display group inline-flex items-center gap-[16px] rounded-full pe-[26px] text-[19px] transition-transform duration-300 hover:-translate-y-[2px] disabled:opacity-50"
                   style={{
                     background: isDark ? '#ffffff' : '#b3261e',
                     color: isDark ? '#111111' : '#ffffff',
                   }}
                 >
                   <span
-                    className="flex h-[52px] w-[52px] items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-[4px]"
+                    className="flex h-[52px] w-[52px] items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-[4px] rtl:-scale-x-100 rtl:group-hover:-translate-x-[4px]"
                     style={{
                       background: isDark ? '#c8202b' : '#2b0f0d',
                       color: '#ffffff',
@@ -271,10 +277,10 @@ const ContactFormBlockComponent: React.FC<Props> = ({
                           d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
                         />
                       </svg>
-                      Sending...
+                      {t.sending}
                     </span>
                   ) : (
-                    buttonText || 'Send Message'
+                    buttonText || t.sendMessage
                   )}
                 </button>
 
@@ -285,7 +291,7 @@ const ContactFormBlockComponent: React.FC<Props> = ({
                     initial={{ opacity: 0, y: 5 }}
                     animate={{ opacity: 1, y: 0 }}
                   >
-                    Something went wrong. Please try again.
+                    {t.error}
                   </motion.p>
                 )}
               </form>
