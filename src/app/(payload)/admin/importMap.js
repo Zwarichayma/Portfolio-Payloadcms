@@ -26,8 +26,11 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { RowLabel as RowLabel_ec255a65fa6fa8d1faeb09cf35284224 } from '@/Header/RowLabel'
-import { default as default_1a7510af427896d367a49dbf838d2de6 } from '@/components/BeforeDashboard'
-import { default as default_8a7ab0eb7ab5c511aba12e68480bfe5e } from '@/components/BeforeLogin'
+import { AdminIcon as AdminIcon_47c960672233df674a0833cc4b499440 } from '@/components/Admin/Brand'
+import { AdminLogo as AdminLogo_47c960672233df674a0833cc4b499440 } from '@/components/Admin/Brand'
+import { default as default_40ee7fa0a665ebc012dabaae94ee72db } from '@/components/Admin/Dashboard'
+import { default as default_0fa6d49935ae3f910253a7d3337df68b } from '@/components/Admin/LoginIntro'
+import { default as default_e7aadcba84fe6a663057cd408b469915 } from '@/components/Admin/Fonts'
 import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -60,8 +63,11 @@ export const importMap = {
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,
   "@/Header/RowLabel#RowLabel": RowLabel_ec255a65fa6fa8d1faeb09cf35284224,
-  "@/components/BeforeDashboard#default": default_1a7510af427896d367a49dbf838d2de6,
-  "@/components/BeforeLogin#default": default_8a7ab0eb7ab5c511aba12e68480bfe5e,
+  "@/components/Admin/Brand#AdminIcon": AdminIcon_47c960672233df674a0833cc4b499440,
+  "@/components/Admin/Brand#AdminLogo": AdminLogo_47c960672233df674a0833cc4b499440,
+  "@/components/Admin/Dashboard#default": default_40ee7fa0a665ebc012dabaae94ee72db,
+  "@/components/Admin/LoginIntro#default": default_0fa6d49935ae3f910253a7d3337df68b,
+  "@/components/Admin/Fonts#default": default_e7aadcba84fe6a663057cd408b469915,
   "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

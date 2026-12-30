@@ -72,6 +72,8 @@ export const HeaderBlock: React.FC<HeaderBlockProps> = async (props) => {
   const ctaButtonToUse = overrideCtaButton ? ctaButton : globalHeader?.ctaButton
 
   const hasValidMenus = menusToUse && menusToUse.length > 0
+  // Five lines fit above the hero ribbon; a longer menu splits into two even columns.
+  const menuRows = menusToUse.length > 5 ? Math.ceil(menusToUse.length / 2) : 5
   const hasValidCtaButton =
     ctaButtonToUse &&
     ctaButtonToUse.label &&
@@ -147,8 +149,9 @@ export const HeaderBlock: React.FC<HeaderBlockProps> = async (props) => {
               {/* Stacked over the hero, on one line once the page scrolls */}
               {hasValidMenus && (
                 <nav
+                  style={{ '--menu-rows': menuRows } as React.CSSProperties}
                   aria-label={dictionaries[locale].mainNav}
-                  className="hidden lg:grid lg:grid-flow-col lg:grid-rows-[repeat(5,auto)] lg:gap-x-[32px] lg:group-data-[scrolled=true]/header:flex lg:group-data-[scrolled=true]/header:gap-x-[26px]"
+                  className="hidden lg:grid lg:grid-flow-col lg:grid-rows-[repeat(var(--menu-rows),auto)] lg:gap-x-[32px] lg:group-data-[scrolled=true]/header:flex lg:group-data-[scrolled=true]/header:gap-x-[26px] lg:max-xl:group-data-[scrolled=true]/header:gap-x-[16px] lg:max-xl:group-data-[scrolled=true]/header:[--menu-size:15px]"
                 >
                   <DesktopNav menus={menusToUse} />
                 </nav>

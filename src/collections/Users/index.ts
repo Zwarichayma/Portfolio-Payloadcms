@@ -4,6 +4,10 @@ import { authenticated } from '../../access/authenticated'
 
 export const Users: CollectionConfig = {
   slug: 'users',
+  labels: {
+    plural: { en: 'Users', fr: 'Utilisateurs' },
+    singular: { en: 'User', fr: 'Utilisateur' },
+  },
   access: {
     admin: authenticated,
     create: authenticated,
@@ -12,6 +16,7 @@ export const Users: CollectionConfig = {
     update: authenticated,
   },
   admin: {
+    group: { en: 'Settings', fr: 'Réglages' },
     defaultColumns: ['name', 'email'],
     useAsTitle: 'name',
   },

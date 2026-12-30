@@ -42,6 +42,11 @@ export const plugins: Plugin[] = [
   redirectsPlugin({
     collections: ['pages', 'posts'],
     overrides: {
+      admin: { group: { en: 'Settings', fr: 'Réglages' } },
+      labels: {
+        plural: { en: 'Redirects', fr: 'Redirections' },
+        singular: { en: 'Redirect', fr: 'Redirection' },
+      },
       // @ts-expect-error - This is a valid override, mapped fields don't resolve to the same type
       fields: ({ defaultFields }) => {
         return defaultFields.map((field) => {
@@ -73,7 +78,19 @@ export const plugins: Plugin[] = [
     fields: {
       payment: false,
     },
+    formSubmissionOverrides: {
+      admin: { group: { en: 'Messages', fr: 'Messages' } },
+      labels: {
+        plural: { en: 'Form Submissions', fr: 'Réponses aux formulaires' },
+        singular: { en: 'Form Submission', fr: 'Réponse à un formulaire' },
+      },
+    },
     formOverrides: {
+      admin: { group: { en: 'Messages', fr: 'Messages' } },
+      labels: {
+        plural: { en: 'Forms', fr: 'Formulaires' },
+        singular: { en: 'Form', fr: 'Formulaire' },
+      },
       fields: ({ defaultFields }) => {
         return defaultFields.map((field) => {
           if ('name' in field && field.name === 'confirmationMessage') {
@@ -99,6 +116,11 @@ export const plugins: Plugin[] = [
     collections: ['posts'],
     beforeSync: beforeSyncWithSearch,
     searchOverrides: {
+      admin: { group: { en: 'Settings', fr: 'Réglages' } },
+      labels: {
+        plural: { en: 'Search Results', fr: 'Résultats de recherche' },
+        singular: { en: 'Search Result', fr: 'Résultat de recherche' },
+      },
       fields: ({ defaultFields }) => {
         return [...defaultFields, ...searchFields]
       },

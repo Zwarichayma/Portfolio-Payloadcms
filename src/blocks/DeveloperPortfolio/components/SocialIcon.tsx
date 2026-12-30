@@ -3,6 +3,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { useTheme } from '@/providers/Theme'
+import { toContactHref } from '@/utilities/toContactHref'
 
 interface SocialIconProps {
   platform: string
@@ -11,6 +12,8 @@ interface SocialIconProps {
 
 export const SocialIcon: React.FC<SocialIconProps> = ({ platform, url }) => {
   const { theme } = useTheme()
+  const href = toContactHref(url)
+  const isMail = href.startsWith('mailto:')
   const isDark = theme === 'dark'
   const getIcon = (platform: string) => {
     switch (platform) {
@@ -49,9 +52,9 @@ export const SocialIcon: React.FC<SocialIconProps> = ({ platform, url }) => {
 
   return (
     <motion.a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={href}
+      target={isMail ? undefined : '_blank'}
+      rel={isMail ? undefined : 'noopener noreferrer'}
       className="transition-colors duration-300"
       style={{
         color: isDark ? 'rgba(245,239,233,0.55)' : 'rgba(43,15,13,0.6)',

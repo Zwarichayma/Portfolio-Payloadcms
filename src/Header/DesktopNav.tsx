@@ -205,7 +205,7 @@ const DesktopMenuItem: React.FC<{
       >
         <span className="relative inline-block">
           <span
-            className="font-display whitespace-nowrap text-[18px] leading-[1.35] transition-opacity duration-200 group-hover:opacity-70"
+            className="font-display whitespace-nowrap text-[length:var(--menu-size,18px)] leading-[1.35] transition-opacity duration-200 group-hover:opacity-70"
             style={{ color: itemTextColor }}
           >
             {title}
@@ -231,7 +231,7 @@ const DesktopMenuItem: React.FC<{
     >
       <span className="relative inline-block">
         <span
-          className="font-display whitespace-nowrap text-[18px] leading-[1.35] transition-opacity duration-200 group-hover:opacity-70"
+          className="font-display whitespace-nowrap text-[length:var(--menu-size,18px)] leading-[1.35] transition-opacity duration-200 group-hover:opacity-70"
           style={{ color: itemTextColor }}
         >
           {title}

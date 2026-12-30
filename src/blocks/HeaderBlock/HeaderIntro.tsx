@@ -34,7 +34,7 @@ export const HeaderIntro: React.FC<HeaderIntroProps> = ({ location, status }) =>
 
   return (
     <div
-      className="font-display hidden items-stretch text-[17px] leading-[1.35] lg:flex lg:group-data-[scrolled=true]/header:hidden xl:group-data-[scrolled=true]/header:flex"
+      className="font-display hidden items-stretch text-[17px] leading-[1.35] lg:flex lg:group-data-[scrolled=true]/header:hidden 2xl:group-data-[scrolled=true]/header:flex"
       style={{ color: ink }}
     >
       {status && (

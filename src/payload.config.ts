@@ -2,6 +2,8 @@ import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import sharp from 'sharp'
 import path from 'path'
 import { buildConfig, PayloadRequest } from 'payload'
+import { en } from 'payload/i18n/en'
+import { fr } from 'payload/i18n/fr'
 import { fileURLToPath } from 'url'
 
 import { Categories } from './collections/Categories'
@@ -22,15 +24,19 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   admin: {
     components: {
-      // The `BeforeLogin` component renders a message that you see while logging into your admin panel.
-      // Feel free to delete this at any time. Simply remove the line below.
-      beforeLogin: ['@/components/BeforeLogin'],
-      // The `BeforeDashboard` component renders the 'welcome' block that you see after logging into your admin panel.
-      // Feel free to delete this at any time. Simply remove the line below.
-      beforeDashboard: ['@/components/BeforeDashboard'],
-      // Add theme selector to the admin header
+      beforeDashboard: ['@/components/Admin/Dashboard'],
+      beforeLogin: ['@/components/Admin/LoginIntro'],
+      graphics: {
+        Icon: '@/components/Admin/Brand#AdminIcon',
+        Logo: '@/components/Admin/Brand#AdminLogo',
+      },
+      providers: ['@/components/Admin/Fonts'],
     },
-    theme: 'light', // Set default theme
+    meta: {
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg?v=2' }],
+      titleSuffix: ' — Portfolio',
+    },
+    theme: 'all', // Light, dark or automatic, chosen by each user in their account
     importMap: {
       baseDir: path.resolve(dirname),
     },
@@ -63,9 +69,15 @@ export default buildConfig({
   db: mongooseAdapter({
     url: process.env.DATABASE_URL || '',
   }),
-  collections: [Pages, Posts, Media, Categories, Users, Contacts],
+  collections: [Pages, Posts, Media, Categories, Contacts, Users],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header],
+  i18n: {
+    fallbackLanguage: 'fr',
+    supportedLanguages: { en, fr },
+    // Payload's own French reads "Créer un(e) nouveau ou nouvelle".
+    translations: { fr: { general: { createNew: 'Ajouter', locale: 'Langue du contenu' } } },
+  },
   // The public site picks the language from a cookie, see src/i18n
   localization: {
     defaultLocale,

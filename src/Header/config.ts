@@ -11,6 +11,9 @@ export const Header: GlobalConfig = {
     en: 'Header',
     fr: 'En-tête',
   },
+  admin: {
+    group: { en: 'Settings', fr: 'Réglages' },
+  },
   access: {
     read: () => true,
    

@@ -33,6 +33,10 @@ import { SimpleFooter } from '@/blocks/SimpleFooter/config'
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
+  labels: {
+    plural: { en: 'Pages', fr: 'Pages' },
+    singular: { en: 'Page', fr: 'Page' },
+  },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -47,6 +51,7 @@ export const Pages: CollectionConfig<'pages'> = {
     slug: true,
   },
   admin: {
+    group: { en: 'Content', fr: 'Contenu' },
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
       url: ({ data, req }) =>

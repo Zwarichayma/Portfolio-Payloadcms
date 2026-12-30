@@ -4,6 +4,10 @@ import { authenticated } from '../../access/authenticated'
 
 export const Contacts: CollectionConfig = {
   slug: 'contacts',
+  labels: {
+    plural: { en: 'Messages', fr: 'Messages' },
+    singular: { en: 'Message', fr: 'Message' },
+  },
   access: {
     create: anyone,
     read: authenticated,
@@ -11,6 +15,7 @@ export const Contacts: CollectionConfig = {
     delete: authenticated,
   },
   admin: {
+    group: { en: 'Messages', fr: 'Messages' },
     useAsTitle: 'name',
     defaultColumns: ['name', 'email', 'subject', 'createdAt'],
   },

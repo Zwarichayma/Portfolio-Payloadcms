@@ -1,5 +1,6 @@
 'use client'
 
+import { toContactHref } from '@/utilities/toContactHref'
 import React, { useState, useRef } from 'react'
 import Image from 'next/image'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
@@ -76,7 +77,10 @@ const ContactFormBlockComponent: React.FC<Props> = ({
   const contactLinks = [
     ...(email ? [{ href: `mailto:${email}`, label: email }] : []),
     ...(phone ? [{ href: `tel:${phone}`, label: phone }] : []),
-    ...(socialLinks || []).map(({ label, url }) => ({ external: true, href: url || '#', label })),
+    ...(socialLinks || []).map(({ label, url }) => {
+      const href = toContactHref(url || '#')
+      return { external: !href.startsWith('mailto:'), href, label }
+    }),
   ]
 
   return (

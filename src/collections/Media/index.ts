@@ -8,6 +8,13 @@ import { generateBlurDataURL } from './hooks/generateBlurDataURL'
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  labels: {
+    plural: { en: 'Media', fr: 'Médias' },
+    singular: { en: 'Media', fr: 'Média' },
+  },
+  admin: {
+    group: { en: 'Content', fr: 'Contenu' },
+  },
   access: {
     read: anyone,
   },
